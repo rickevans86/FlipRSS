@@ -388,3 +388,18 @@ Place library toolbar in Scaffold.topBar with24dp F brand and48dp targets, six a
 ## 2026-11-22 — Publish and verify pinned-header release (#52, Codex)
 
 Publish regular/latest v0.14.0 with standard native FlipRSS.apk and same signer; check downloaded native bytes/build-info/checksum against signed build and all16 release digests against manifest. Keep8-part artifact branch unmerged. Preserve distinction between117 JVM tests/compiled new UI tests and unexecuted physical header/layout/persistence/installer behavior. Do not broaden this UI release into runner/browser changes.
+
+## 2026-12-01 — On-device crash debug log (Claude, with Rick)
+
+- **Global crash capture.** An Application subclass (FlipRssApp) installs a
+  Thread default uncaught-exception handler at startup that records each crash to
+  filesDir/debug/crash-log.txt, then chains the previous handler so the OS still
+  terminates/reports the crash. Chosen over a crash-reporting SDK to keep the app
+  dependency-free and fully on-device (no network, no third-party service).
+- **Report contents + bound.** Each entry holds timestamp, app version (PackageManager,
+  not BuildConfig — buildConfig feature is off), device + Android/API, thread and the
+  full stack trace (via printStackTrace, so the formatter is pure-JVM testable). The log
+  is trimmed to the newest 256 KB so it cannot grow without bound.
+- **Surfaced in Settings → Debug.** View (scrollable), Share and Clear. Sharing reuses
+  the existing FileProvider (${applicationId}.updates) with a new files-path "debug"
+  entry rather than adding a second provider.

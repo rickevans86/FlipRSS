@@ -5,7 +5,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
@@ -86,6 +86,26 @@ import kotlin.math.roundToInt
             HorizontalDivider()
             TextButton(onClick = onSpeech) { Text("Speech and voices") }
             UpdateControls()
+            HorizontalDivider()
+            Text("Debug", style = MaterialTheme.typography.titleSmall)
+            val debugContext = androidx.compose.ui.platform.LocalContext.current
+            var crashLog by remember { mutableStateOf(CrashLog.read(debugContext)) }
+            var viewCrash by remember { mutableStateOf(false) }
+            if (crashLog.isBlank()) {
+                Text("No crashes have been logged.", style = MaterialTheme.typography.bodySmall)
+            } else {
+                Text("Crash log saved (${crashLog.length} characters). Records uncaught crashes with the app version, device and stack trace.",
+                    style = MaterialTheme.typography.bodySmall)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    TextButton(onClick = { viewCrash = true }) { Text("View crash log") }
+                    TextButton(onClick = { CrashLog.share(debugContext) }) { Text("Share") }
+                    TextButton(onClick = { CrashLog.clear(debugContext); crashLog = "" }) { Text("Clear") }
+                }
+            }
+            if (viewCrash) AlertDialog(onDismissRequest = { viewCrash = false }, title = { Text("Crash log") },
+                text = { Text(crashLog, fontFamily = FontFamily.Monospace, fontSize = 11.sp,
+                    modifier = Modifier.verticalScroll(rememberScrollState())) },
+                confirmButton = { TextButton(onClick = { viewCrash = false }) { Text("Close") } })
             TextButton(onClick = { onSettings(AppSettings(useLocalFeeds = settings.useLocalFeeds)) }) { Text("Reset defaults") }
         }
     }, confirmButton = { TextButton(onClick = onClose) { Text("Done") } })

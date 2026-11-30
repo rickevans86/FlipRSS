@@ -400,3 +400,18 @@ AI: Codex, #52. Implemented fixed compact F-only header/icons, removed text cont
 ## 2026-11-22 — Verified pinned-toolbar v0.14.0 native release (#52, Codex)
 
 AI: Codex, #52. PR#53 mergedb912e54 under Rick current explicit main/publish instruction; sourcebe59574b4de834ccd9e2861539d26fd8780c080d/app799c0021b4b56b0ec7f2a207eef346af97b0b2ee matches main. Artifacta5093ec3cf0a2cf7a8e9fc14774aad17ac6c666d. Publisher45005126569 SUCCESS; regular/latest native FlipRSS.apk 267606764 bytes SHA256ca746d20fb78a46c5b74d603726d3e917b596d9fb8a3c64b175ed408e64d52aa. All16 native release digests/three assets verified; latest APK/build-info/checksum downloaded and match.117 JVM tests each variant, release build/lint0errors12warnings, instrumentation compilation,9 publisher tests/actionlint pass.720 assets/39 native libraries/signing/alignment/package/version/SDK/ABI/prior signer checked.320dp header/sticky-scroll/persistence device tests compiled only; no physical tests or independent review claimed. Six records/README synchronized, live board rebuilt, task closed/claims clear; prior AI history preserved. No unrelated runner/browser work.
+
+- 2026-12-01 — **Claude** — Issue #55, authorized by Rick in-session (direct-to-main).
+  Added an on-device crash debug log. New Application FlipRssApp installs a global
+  uncaught-exception handler (CrashLog.install); com.fliprss.app.data.CrashLog appends
+  each crash to filesDir/debug/crash-log.txt (timestamp, app version via PackageManager,
+  device + Android/API, thread, full stack trace), bounded to the newest 256 KB, chaining
+  the previous handler so the app still crashes normally. Settings → Debug shows whether a
+  log exists with View (scrollable), Share (ACTION_SEND via the existing FileProvider; new
+  files-path "debug" in update_paths.xml) and Clear. Files: FlipRssApp.kt (new),
+  data/CrashLog.kt (new), SettingsDialog.kt, AndroidManifest.xml, res/xml/update_paths.xml,
+  test/.../CrashLogTest.kt (new). Tests: Not run (no Android/GeckoView build or device;
+  maven.mozilla.org and dl.google.com blocked). Added CrashLogTest (pure JVM: report
+  formatting + trim bounds). Pushed directly to main per Rick. Code on main only — not
+  built or released (latest published remains v0.14.0). Claude authored this change and
+  does not review it; Rick names the reviewer.

@@ -1,12 +1,15 @@
 # TASK_BOARD
 
-Rebuilt from live GitHub Issues on 2026-11-22 by Codex.
+Updated 2026-12-01 by Claude. Live issue board: no open Issues; claims clear.
 
-No open Issues. #52 closed after #53 merge and verified regular/latest native
-v0.14.0 publication. All16 native release digests/three assets checked; latest
-APK bytes/metadata/checksum downloaded and match signed build. No active claims.
+- #55 (ai:claude) — Add on-device crash debug log (uncaught-exception handler writing
+  filesDir/debug/crash-log.txt; View/Share/Clear in Settings → Debug). Implemented and
+  pushed directly to main at Rick's in-session instruction; closed. CrashLogTest added
+  (pure JVM); full build NOT RUN in authoring env. Code on main only — not yet built or
+  released (latest published remains v0.14.0). Awaiting next signed release build + Rick
+  device verification and reviewer assignment.
 
-Next: phone fixed-header/320dp actions/active icons/category persistence/source
-isolation/scoped tick/no-read-banner checks. Device tests compiled, NOT executed.
-Independent review and existing browser/installer physical checks remain pending.
-Existing Windows runner queue unchanged; no unrelated fix started.
+Earlier: #52 closed after verified native v0.14.0 publication; #49/#50/#51 shipped the
+Claude browser/feed update v0.13.0.
+
+Existing Windows CI queue / SelfHosted runner remains stuck (jobs queued); unchanged.
