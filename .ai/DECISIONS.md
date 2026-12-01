@@ -417,3 +417,7 @@ Publish regular/latest v0.14.0 with standard native FlipRSS.apk and same signer;
   HTML; ``content_text`` HTML-escaped first so markup-looking text renders literally;
   image from ``image``/``banner_image`` or the first image attachment; item IDs stay
   stable and feed-scoped, identical to the XML path. Discovery also probes ``/feed.json``.
+
+## 2026-12-01 — Hold release publication until original signer is available (#57, Codex)
+
+Codex #57: preserve validated unsigned v0.15.0 candidate in a separate non-publishable artifact branch/metadata. Keep it out of .release/previews.json and do not create a native release asset/tag until the original signing identity is verified. Same alias/password with a newly generated debug keystore does not preserve identity. Obtain private backup rather than silently breaking upgrades/local data. Fix the literal BOM lint error with a Unicode escape, without suppressing lint or changing JSON parsing behavior. Feature authorship remains Claude #55/#56; build/lint fix Codex.

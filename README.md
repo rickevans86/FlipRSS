@@ -599,3 +599,24 @@ All720 assets/39 native libraries verified. Hosted publisher45005126569 SUCCESS.
 All16 native release digests verified; latest APK/build-info/checksum downloaded
 and matched signed build.
 [Download FlipRSS.apk](https://github.com/rickevans86/FlipRSS/releases/download/v0.14.0/FlipRSS.apk).
+
+## Crash logging and JSON Feed — validated unsigned v0.15.0 candidate (#55–#57)
+
+Claude added on-device crash logs under Settings → Debug (View/Share/Clear), plus
+local JSON Feed subscriptions/discovery alongside RSS/Atom. Codex built the update
+as v0.15.0/code19 and fixed a literal BOM source character that blocked release
+lint, retaining BOM-aware JSON sniffing through a Unicode escape.
+
+123 JVM tests in each debug/release variant, corrected release build/lint (0 errors,
+17 warnings), instrumentation compilation and nine publisher tests passed. All720
+assets/39 Mozilla native libraries/package/SDK/ABI/alignment checks passed. Actual
+phone subscription/crash/share/installer tests and independent review were not run.
+
+**Publication is blocked on the original signing keystore.** This fresh workspace
+has no copy of the previous private key. The validated artifact is explicitly
+unsigned/non-installable, preserved on `codex/57-unsigned-artifact`; see
+`.release/unsigned-v0.15.0.json` for exact source, hashes and reconstruction metadata.
+It is deliberately absent from the live publisher manifest. No v0.15.0 release is
+published; the latest signed release remains v0.14.0. Obtain the original keystore
+privately and verify its certificate before signing; a newly generated debug key
+will not update the existing installation. Never commit private keys/passwords.

@@ -2,4 +2,7 @@
 
 | Files / paths | Task | Agent | Branch |
 |---|---|---|---|
-| app version/concrete build blockers if found; README/build/release metadata; .ai/** | #57 build crash log + JSON Feed release | Codex | codex/57-json-crash-release |
+| v0.15.0 signing/publication metadata and .release/previews.json final entry | #57 blocked on original key | Codex | codex/57-json-crash-release |
+
+Application implementation is complete; no application files held. Unsigned
+artifact branch codex/57-unsigned-artifact must never be merged or published.
