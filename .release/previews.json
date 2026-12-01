@@ -323,5 +323,49 @@
     ],
     "prerelease": false,
     "description": "Fixed library header with small F branding and icon actions: FreshRSS-only +, eye Hide read toggle, stacked-pages All stories, tick Mark all read, refresh and Settings. Source controls are omitted from Saved/Search. 48dp action targets are sized for a320dp header. Remove the separate text filter row and All stories category chip.\n\nRemember category choices per local library/FreshRSS account. First use chooses the first available category; hidden/removed categories fall back safely. Explicit All stories is remembered. Accounts use separate hashed preference keys. Successful bulk read no longer shows a Marked as read banner; errors and useful subscription notices remain. Existing footer shortcut and confirmation preference retained.\n\nAI: Codex, #52.117 JVM tests EACH debug/release, release build/lint (0 errors,12 warnings), instrumentation compilation,9 publisher tests/actionlint passed. New 320dp semantics/sticky-header/Android-persistence device tests compile but were NOT executed. All720 assets/39 native libraries/signing/alignment/package/version/SDK/ABI/prior signer verified. Physical UI/installer/browser tests and independent review remain unexecuted. Same prototype signing identity; production signing unconfigured. Android8+, ARM64/ARMv7/x86-64. v0.11+ updater supports APK size; older<=0.10.1 needs direct install over existing app."
+  },
+  {
+    "tag": "v0.15.0",
+    "artifact_commit": "0aceca45f0c3f0617736f52dc9e11e44cfa6272d",
+    "directory": "release-download",
+    "source_commit": "767587a0738f11294eb322bbe20773fcc2b3e12e",
+    "apk": "FlipRSS.apk",
+    "sha256": "fe00d8a6304c0ffc6ac21c2e4e79f8ad69ad3fd205a607ffbaffa17e381b5c8f",
+    "apk_parts": [
+      {
+        "name": "FlipRSS.apk.part001",
+        "sha256": "dcb74515bb9337b199d990c11085167d1bb07f9f460c751f21e0e36e8316eea2"
+      },
+      {
+        "name": "FlipRSS.apk.part002",
+        "sha256": "688340c33c0cee52c7c53a5106a1317e9754a51c638731edec898c6e820cc3f7"
+      },
+      {
+        "name": "FlipRSS.apk.part003",
+        "sha256": "071804b89b5c038b019b514efd311ff2a514f31a181a1edc0960fe972414a15b"
+      },
+      {
+        "name": "FlipRSS.apk.part004",
+        "sha256": "994a3f4533c15e61c66fdab0b8c8c8dd6d79c353b82d59a38c1217028c2fa347"
+      },
+      {
+        "name": "FlipRSS.apk.part005",
+        "sha256": "2f2ab4838832e9061f1a4dd39f2bce2e3ab9b6cf784757ead32595507fdf1d90"
+      },
+      {
+        "name": "FlipRSS.apk.part006",
+        "sha256": "bd182a396d8096d1ef0faa771911ba2d4136f1eddd76ef13295f3af67ddcd916"
+      },
+      {
+        "name": "FlipRSS.apk.part007",
+        "sha256": "651a8b0d00938ebc3324aa34e796cb8e8b90fb1769bc08e8928e88e2dc76f75f"
+      },
+      {
+        "name": "FlipRSS.apk.part008",
+        "sha256": "9c4740dbd9a142ee18648e113ff4fe32ae9caed5cb60210a80b02bf3ff3edcfb"
+      }
+    ],
+    "prerelease": false,
+    "description": "IMPORTANT \u2014 NEW SIGNING KEY: v0.14.0 and earlier cannot update in place. Installing this release requires reinstalling the app, which may erase local feeds, settings and local saved stories. Preserve any local information you need before removing the old installation. Rick explicitly approved the new identity because the former keystore was unavailable. Future updates from v0.15.0 must reuse this new key.\n\nClaude #55/#56 features: on-device bounded crash log with Settings \u2192 Debug \u2192 View/Share/Clear; local JSON Feed subscriptions/discovery alongside RSS/Atom, stable IDs, safe text content and images. Codex #57 builds/releases this update and fixes a literal BOM source lint blocker without changing parsing behavior.\n\nValidation:123 JVM tests EACH debug/release; corrected release build/lint (0 errors,17 warnings); instrumentation compilation and9 publisher tests pass. All720 assets/39 Mozilla native libraries/package/SDK/ABI/alignment/source revision verified. Signed v2/v3; all validated original APK entries unchanged except added signature metadata. New RSA3072 certificate SHA256 b1cd30bb2f4bc2aee4a5124a61178dd07bd6eceb29c4042e7b20f38bf9b67821. Owner private key backup supplied separately; no key/password in public artifacts. Actual phone/crash/share/JSON-subscription/installer tests and independent review remain unexecuted. Android8+, ARM64/ARMv7/x86-64."
   }
 ]

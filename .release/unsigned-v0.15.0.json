@@ -32,9 +32,8 @@
     "embedded_vcs_revision": "matches source commit"
   },
   "toolchain": "Temurin JDK17.0.21.1, Gradle9.6.0, AGP9.5.1, SDK37.2/build-tools36",
-  "signing_blocker": "Original prototype keystore not present in fresh workspace; key backup location requested. Never replace signer silently.",
   "previous_signer_certificate_sha256_historical": "7bfc4ed665b5a3c4de199344d9579226a409776c6a123b8ee7ccbaac8be14aa0",
-  "release_status": "No v0.15.0 release published; latest signed release remains v0.14.0",
+  "release_status": "Historical non-publishable unsigned precursor; signed successor now prepared",
   "device_tests": "Not run; no physical UI/installer/crash/share/JSON subscription verification or independent review claimed",
   "unsigned_artifact_commit": "bd1774007907071664637ebf56315a8861c0b763",
   "unsigned_artifact_branch": "codex/57-unsigned-artifact",
@@ -72,5 +71,7 @@
       "name": "FlipRSS-unsigned.apk.part008",
       "sha256": "cd098c479b097fa7fa0a5acd61a98bd9a33b5e5d8f6f48d2b78c839e300d5c90"
     }
-  ]
+  ],
+  "former_signing_blocker": "Original prototype keystore not present in fresh workspace; key backup location requested. Never replace signer silently.",
+  "signing_resolution": "Rick explicitly approved new signing key after reinstall/local-data-loss warning; signed successor recorded in live release manifest"
 }

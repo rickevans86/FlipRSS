@@ -600,7 +600,7 @@ All16 native release digests verified; latest APK/build-info/checksum downloaded
 and matched signed build.
 [Download FlipRSS.apk](https://github.com/rickevans86/FlipRSS/releases/download/v0.14.0/FlipRSS.apk).
 
-## Crash logging and JSON Feed — validated unsigned v0.15.0 candidate (#55–#57)
+## Crash logging and JSON Feed — v0.15.0 (#55–#57)
 
 Claude added on-device crash logs under Settings → Debug (View/Share/Clear), plus
 local JSON Feed subscriptions/discovery alongside RSS/Atom. Codex built the update
@@ -612,11 +612,15 @@ lint, retaining BOM-aware JSON sniffing through a Unicode escape.
 assets/39 Mozilla native libraries/package/SDK/ABI/alignment checks passed. Actual
 phone subscription/crash/share/installer tests and independent review were not run.
 
-**Publication is blocked on the original signing keystore.** This fresh workspace
-has no copy of the previous private key. The validated artifact is explicitly
-unsigned/non-installable, preserved on `codex/57-unsigned-artifact`; see
-`.release/unsigned-v0.15.0.json` for exact source, hashes and reconstruction metadata.
-It is deliberately absent from the live publisher manifest. No v0.15.0 release is
-published; the latest signed release remains v0.14.0. Obtain the original keystore
-privately and verify its certificate before signing; a newly generated debug key
-will not update the existing installation. Never commit private keys/passwords.
+**New signing identity, approved by Rick:** the former keystore was unavailable.
+A new dedicated key now signs v0.15.0. v0.14.0 and earlier cannot update in place;
+reinstalling may erase local feeds, settings and local saved stories. Preserve
+any local information you need before removing the old app. Future releases must
+reuse this new key to update v0.15.0. The private recovery backup is supplied to
+the owner separately and must stay outside public Git/release assets. The old
+unsigned candidate remains a historical non-publishable artifact.
+
+Signed release candidate **v0.15.0/code19**, 267614956 bytes,
+SHA256 `fe00d8a6304c0ffc6ac21c2e4e79f8ad69ad3fd205a607ffbaffa17e381b5c8f`.
+Native publication pending. New certificate SHA256
+`b1cd30bb2f4bc2aee4a5124a61178dd07bd6eceb29c4042e7b20f38bf9b67821`.

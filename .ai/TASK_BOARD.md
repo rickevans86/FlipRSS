@@ -4,11 +4,9 @@ Rebuilt from live GitHub Issues on 2026-12-01 by Codex.
 
 | Issue | AI | Status | Branch |
 |---|---|---|---|
-| #57 Build/release crash logging + JSON Feed | Codex | BLOCKED: validated unsigned build ready; original signing key unavailable | codex/57-json-crash-release |
+| #57 Build/release crash log + JSON Feed | Codex | New signer explicitly approved/created; signed build ready, publication pending | codex/57-new-signing-release |
 
-#55/#56 closed: Claude feature implementation. Codex now verified123 JVM tests
-each variant, release build/lint0errors17warnings, instrumentation compilation
-and720 assets/39 native libraries. Latest PUBLISHED remains v0.14.0; no new
-release created. Await Rick original keystore/backup location, then sign and
-publish with existing identity. Windows runner queue unchanged. Device tests
-and independent review not run; no unrelated changes started.
+#55/#56 are closed Claude feature work. Old-key blocker resolved by owner-approved
+NEW identity, not key recovery. v0.14.0 and earlier require reinstall with possible
+local-data loss. Private owner backup supplied separately; never public. Latest
+published stays v0.14.0 until native verification. Device tests/review pending.
