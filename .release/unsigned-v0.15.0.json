@@ -33,7 +33,7 @@
   },
   "toolchain": "Temurin JDK17.0.21.1, Gradle9.6.0, AGP9.5.1, SDK37.2/build-tools36",
   "previous_signer_certificate_sha256_historical": "7bfc4ed665b5a3c4de199344d9579226a409776c6a123b8ee7ccbaac8be14aa0",
-  "release_status": "Historical non-publishable unsigned precursor; signed successor now prepared",
+  "release_status": "Historical unsigned precursor; owner-approved new-key signed v0.15.0 is published",
   "device_tests": "Not run; no physical UI/installer/crash/share/JSON subscription verification or independent review claimed",
   "unsigned_artifact_commit": "bd1774007907071664637ebf56315a8861c0b763",
   "unsigned_artifact_branch": "codex/57-unsigned-artifact",

@@ -425,3 +425,7 @@ Codex #57: preserve validated unsigned v0.15.0 candidate in a separate non-publi
 ## 2026-12-01 — Start a new identity only with owner-approved reinstall migration (#57, Codex)
 
 Rick explicitly approved creating a new key after being informed existing installations cannot update and local data may be lost. New dedicated signer applies from v0.15.0 forward; do not describe this as recovering/rotating with proof from the lost key. Publish prominent reinstall note and preserve old signed releases unchanged. Give owner a private backup including keystore/password/certificate; never commit/upload secrets publicly or assume Cloud workspace persistence. Future key must match new certificate. Code/payload unchanged, so reuse validated123 tests/variant and perform actual signing/payload/asset checks.
+
+## 2026-12-01 — Verify migration release and preserve private recovery key (#57, Codex)
+
+After Rick explicitly authorized the new signing identity, publish regular/latest v0.15.0 with clear reinstall/local-data warning for older versions. Verify downloaded native bytes/metadata/checksum/certificate, and all17 historical digests. Preserve old releases unchanged. Private backup archive is owner-only, outside Git/public assets; future signer must match b1cd30bb2f4bc2aee4a5124a61178dd07bd6eceb29c4042e7b20f38bf9b67821. GitHub merge API stalled, so use normal history-preserving Git merge/push; publisher runs from verified branch with app/publisher identical to main. No code rebuild for signing-only changes and no claim of physical installation testing.
