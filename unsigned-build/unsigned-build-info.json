@@ -1,0 +1,39 @@
+{
+  "version": "0.15.0",
+  "version_code": 19,
+  "source_commit": "767587a0738f11294eb322bbe20773fcc2b3e12e",
+  "app_tree": "15aade495a7fd64ed95bc721782281f317397e5b",
+  "variant": "release",
+  "signed": false,
+  "publishable": false,
+  "apk": "FlipRSS-unsigned.apk",
+  "sha256_unsigned": "101cad2c95135fa71300d84593a32f99f2ab4630d79a08b5dc1ed76c25d00d13",
+  "size_bytes": 267529265,
+  "min_sdk": 26,
+  "target_sdk": 35,
+  "abis": [
+    "arm64-v8a",
+    "armeabi-v7a",
+    "x86_64"
+  ],
+  "feature_author": "Claude (#55 crash logging, #56 JSON Feed)",
+  "build_author": "Codex (#57)",
+  "packaging_fix": "Use escaped BOM marker instead of literal U+FEFF; regression assertion included",
+  "tests": {
+    "jvm_debug": 123,
+    "jvm_release": 123,
+    "release_build": "passed",
+    "release_lint": "0 errors / 17 warnings",
+    "instrumentation": "compiled only; not executed",
+    "publisher_tests": 9,
+    "source_assets_verified": 720,
+    "mozilla_native_libraries_verified": 39,
+    "package_sdk_abi_alignment": "verified",
+    "embedded_vcs_revision": "matches source commit"
+  },
+  "toolchain": "Temurin JDK17.0.21.1, Gradle9.6.0, AGP9.5.1, SDK37.2/build-tools36",
+  "signing_blocker": "Original prototype keystore not present in fresh workspace; key backup location requested. Never replace signer silently.",
+  "previous_signer_certificate_sha256_historical": "7bfc4ed665b5a3c4de199344d9579226a409776c6a123b8ee7ccbaac8be14aa0",
+  "release_status": "No v0.15.0 release published; latest signed release remains v0.14.0",
+  "device_tests": "Not run; no physical UI/installer/crash/share/JSON subscription verification or independent review claimed"
+}
