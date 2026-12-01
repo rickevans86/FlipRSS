@@ -591,7 +591,7 @@ banner. Failure messages and useful subscription notices remain. The existing
 bottom bulk-read shortcut and Settings → Confirm mark all read apply as before;
 the toolbar tick respects the selected source/category and pending-write guards.
 
-Published regular/latest **v0.14.0/code18**:117 JVM tests each variant, release build/lint
+Previous release **v0.14.0/code18**:117 JVM tests each variant, release build/lint
 0errors12warnings, instrumentation compilation and9 publisher tests/actionlint pass.
 Header320dp/pinned-scroll/category-store device tests compile only; not executed.
 APK 267606764 bytes; SHA256 `ca746d20fb78a46c5b74d603726d3e917b596d9fb8a3c64b175ed408e64d52aa`.
@@ -620,7 +620,10 @@ reuse this new key to update v0.15.0. The private recovery backup is supplied to
 the owner separately and must stay outside public Git/release assets. The old
 unsigned candidate remains a historical non-publishable artifact.
 
-Signed release candidate **v0.15.0/code19**, 267614956 bytes,
+Published regular/latest **v0.15.0/code19**, 267614956 bytes,
 SHA256 `fe00d8a6304c0ffc6ac21c2e4e79f8ad69ad3fd205a607ffbaffa17e381b5c8f`.
-Native publication pending. New certificate SHA256
+Hosted publisher46664320021 SUCCESS; all17 native release digests verified.
+Latest native APK/metadata/checksum/new signer downloaded and checked.
+[Download FlipRSS.apk](https://github.com/rickevans86/FlipRSS/releases/download/v0.15.0/FlipRSS.apk).
+New certificate SHA256
 `b1cd30bb2f4bc2aee4a5124a61178dd07bd6eceb29c4042e7b20f38bf9b67821`.
