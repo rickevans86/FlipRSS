@@ -1,13 +1,14 @@
 # TASK_BOARD
 
-Updated 2026-12-01 by Claude. Live issue board: no open Issues; claims clear.
+Rebuilt from live GitHub Issues on 2026-12-01 by Codex.
 
-- #56 (ai:claude) — Accept JSON Feed (jsonfeed.org), not just RSS/Atom XML. Implemented
-  and pushed directly to main at Rick's in-session instruction; closed. JSON cases added
-  to LocalFeedsTest; full build NOT RUN in authoring env.
-- #55 (ai:claude) — On-device crash debug log (Settings -> Debug). On main; closed.
+| Issue | AI | Status | Branch |
+|---|---|---|---|
+| #57 Build/release crash logging + JSON Feed | Codex | BLOCKED: validated unsigned build ready; original signing key unavailable | codex/57-json-crash-release |
 
-Both #55 and #56 are on main only — NOT yet built or released (latest published remains
-v0.14.0). Awaiting next signed release build + Rick device verification and reviewer.
-
-Existing Windows CI queue / SelfHosted runner remains stuck (jobs queued); unchanged.
+#55/#56 closed: Claude feature implementation. Codex now verified123 JVM tests
+each variant, release build/lint0errors17warnings, instrumentation compilation
+and720 assets/39 native libraries. Latest PUBLISHED remains v0.14.0; no new
+release created. Await Rick original keystore/backup location, then sign and
+publish with existing identity. Windows runner queue unchanged. Device tests
+and independent review not run; no unrelated changes started.

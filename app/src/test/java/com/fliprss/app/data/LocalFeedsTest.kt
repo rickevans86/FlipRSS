@@ -47,6 +47,9 @@ class LocalFeedsTest {
         val json = """{"version":"https://jsonfeed.org/version/1","title":"T","items":[{"id":"1","content_text":"1 < 2 & 3"}]}"""
         val stories = LocalFeedParser.parseFeed(json, null, "https://example.org/x", 0).second
         assertEquals(listOf("1 < 2 & 3"), stories.single().article.paragraphs)
+        val withBom = LocalFeedParser.parseFeed("\uFEFF \n" + json, "text/plain", "https://example.org/x", 0).second
+        assertEquals(stories.single().article.id, withBom.single().article.id)
+        assertEquals(stories.single().article.paragraphs, withBom.single().article.paragraphs)
     }
     @Test fun rejectsJsonThatIsNotAJsonFeed() {
         try { LocalFeedParser.parseFeed("""{"foo":"bar","items":[]}""", "application/json", "https://example.org/x", 0); fail() }
