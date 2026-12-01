@@ -1,3 +1,5 @@
 # FILE_OWNERSHIP
 
-No in-progress task claims. #56 (JSON Feed support) and #55 (crash log) implemented and pushed directly to main (Claude); files released.
+| Files / paths | Task | Agent | Branch |
+|---|---|---|---|
+| app version/concrete build blockers if found; README/build/release metadata; .ai/** | #57 build crash log + JSON Feed release | Codex | codex/57-json-crash-release |
