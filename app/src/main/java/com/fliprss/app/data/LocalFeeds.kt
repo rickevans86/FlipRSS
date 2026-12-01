@@ -48,7 +48,7 @@ internal object LocalFeedParser {
     fun looksJson(body: String, contentType: String?): Boolean {
         val mime = contentType?.substringBefore(';')?.trim()?.lowercase()
         if (mime != null && (mime.endsWith("/json") || mime.endsWith("+json"))) return true
-        return body.trimStart('﻿', ' ', '\t', '\r', '\n').startsWith("{")
+        return body.trimStart('\uFEFF', ' ', '\t', '\r', '\n').startsWith("{")
     }
 
     fun parseJson(json: String, url: String, nowMicros: Long, baseUrl: String = url): Pair<LocalFeed, List<LocalEntry>> {
