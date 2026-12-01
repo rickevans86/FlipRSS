@@ -415,3 +415,18 @@ AI: Codex, #52. PR#53 mergedb912e54 under Rick current explicit main/publish ins
   formatting + trim bounds). Pushed directly to main per Rick. Code on main only — not
   built or released (latest published remains v0.14.0). Claude authored this change and
   does not review it; Rick names the reviewer.
+
+- 2026-12-01 — **Claude** — Issue #56, authorized by Rick in-session (direct-to-main).
+  Added JSON Feed (jsonfeed.org) support to FlipRSS's local-feed parser, which previously
+  accepted only RSS/Atom XML. New LocalFeedParser.parseJson (title, home_page_url, items:
+  content_html/content_text, url/external_url, id, image/banner_image/attachments) and a
+  parseFeed dispatcher selecting JSON vs XML by Content-Type then by sniffing ('{').
+  content_text is HTML-escaped so it renders as text; item IDs stay stable/feed-scoped.
+  LocalFeedRepository.fetch now sends application/feed+json, application/json in Accept and
+  parses via parseFeed with the response Content-Type. FeedDiscovery recognises a pasted
+  JSON feed, adds JSON to its Accept header, and probes /feed.json and /feed/json. XML
+  "not a feed" error reworded to mention JSON. Files: data/LocalFeeds.kt, data/FeedDiscovery.kt,
+  test/.../LocalFeedsTest.kt. Tests: Not run (no Android/GeckoView build or device;
+  maven.mozilla.org and dl.google.com blocked). Added JSON cases to LocalFeedsTest. Pushed
+  directly to main per Rick. Code on main only — not built or released (latest published
+  remains v0.14.0). Claude authored this change and does not review it; Rick names the reviewer.

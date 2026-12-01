@@ -27,7 +27,7 @@ internal class FeedWeb(private val client: OkHttpClient = OkHttpClient.Builder()
         var url = normalizedFeedUrl(address) ?: throw FreshRssProblem("Enter a valid HTTP or HTTPS URL without embedded credentials.")
         repeat(6) {
             client.newCall(Request.Builder().url(url).header("User-Agent", "FlipRSS/0.8 FeedDiscovery")
-                .header("Accept", "application/rss+xml, application/atom+xml, text/html, application/xml").build()).execute().use { response ->
+                .header("Accept", "application/feed+json, application/json, application/rss+xml, application/atom+xml, text/html, application/xml").build()).execute().use { response ->
                 if (response.code in 300..399) {
                     val next = response.header("Location")?.let { normalizedFeedUrl(it, url) }
                         ?: throw FreshRssProblem("Invalid website redirect.")
@@ -46,6 +46,10 @@ internal class FeedWeb(private val client: OkHttpClient = OkHttpClient.Builder()
 }
 internal object FeedDiscovery {
     fun direct(page: FeedPage): PopularFeed? {
+        if (LocalFeedParser.looksJson(page.text, null)) return runCatching {
+            val (feed, _) = LocalFeedParser.parseJson(page.text, page.url, 0)
+            PopularFeed(localHash(page.url), feed.title, "Discovered", "JSON Feed found on this website.", page.url)
+        }.getOrNull()
         val doc = Jsoup.parse(page.text, page.url, Parser.xmlParser())
         val root = doc.children().firstOrNull { it.normalName() in setOf("rss", "feed", "rdf:rdf") } ?: return null
         val title = root.getElementsByTag("title").firstOrNull()?.text().orEmpty().ifBlank { page.url.toHttpUrlOrNull()?.host ?: "RSS feed" }
@@ -61,7 +65,7 @@ internal object FeedDiscovery {
                     it.select("img[alt]").any { image -> image.attr("alt").contains("RSS", true) } ||
                     Regex("(?i)(/(feeds?|rss|atom)([/?.]|$)|\\.(rss|xml|atom)([?#]|$))").containsMatchIn(it.attr("href"))))
         }.mapNotNull { normalizedFeedUrl(it.attr("href"), base) }
-        val paths = listOf("/feed", "/rss", "/rss.xml", "/atom.xml", "/feed.xml", "feed", "rss")
+        val paths = listOf("/feed", "/rss", "/rss.xml", "/atom.xml", "/feed.xml", "/feed.json", "/feed/json", "feed", "rss")
             .mapNotNull { normalizedFeedUrl(it, page.url) }
         return (links + paths).filterNot { it == page.url }.distinct().take(16)
     }

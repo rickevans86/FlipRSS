@@ -2,6 +2,8 @@ package com.fliprss.app.data
 
 import com.fliprss.app.Article
 import com.google.gson.Gson
+import com.google.gson.JsonObject
+import com.google.gson.JsonParser
 import java.io.File
 import java.io.IOException
 import java.nio.file.Files
@@ -39,10 +41,55 @@ class FileLocalFeedStore(private val file: File) : LocalFeedStore {
 
 /** XML parser does not resolve external entities. Feed HTML is converted by the existing safe mapper. */
 internal object LocalFeedParser {
+    /** Accepts RSS/Atom XML or a JSON Feed (jsonfeed.org), chosen by content type then by sniffing the body. */
+    fun parseFeed(body: String, contentType: String?, url: String, nowMicros: Long, baseUrl: String = url): Pair<LocalFeed, List<LocalEntry>> =
+        if (looksJson(body, contentType)) parseJson(body, url, nowMicros, baseUrl) else parse(body, url, nowMicros, baseUrl)
+
+    fun looksJson(body: String, contentType: String?): Boolean {
+        val mime = contentType?.substringBefore(';')?.trim()?.lowercase()
+        if (mime != null && (mime.endsWith("/json") || mime.endsWith("+json"))) return true
+        return body.trimStart('﻿', ' ', '\t', '\r', '\n').startsWith("{")
+    }
+
+    fun parseJson(json: String, url: String, nowMicros: Long, baseUrl: String = url): Pair<LocalFeed, List<LocalEntry>> {
+        val obj = runCatching { JsonParser.parseString(json) }.getOrNull()?.takeIf { it.isJsonObject }?.asJsonObject
+            ?: throw FreshRssProblem("This URL is not a JSON Feed or an RSS/Atom feed.")
+        val items = obj.get("items")?.takeIf { it.isJsonArray }?.asJsonArray
+        if (obj.str("version")?.contains("jsonfeed.org") != true || items == null)
+            throw FreshRssProblem("This URL is not a JSON Feed (jsonfeed.org) or an RSS/Atom feed.")
+        val home = obj.str("home_page_url") ?: baseUrl
+        val title = obj.str("title") ?: url.toHttpUrlOrNull()?.host ?: "JSON feed"
+        val feed = LocalFeed(url, Jsoup.parse(title).text(), "feed/local/" + localHash(url))
+        val subscription = Subscription(feed.id, feed.title, home, listOf(Tag(feed.category, feed.title)))
+        val entries = items.take(500).mapNotNull { element ->
+            val item = element.takeIf { it.isJsonObject }?.asJsonObject ?: return@mapNotNull null
+            val original = ArticleMapper.safeUrl(item.str("url") ?: item.str("external_url"), home)
+            val headline = item.str("title").orEmpty()
+            val html = item.str("content_html") ?: item.str("content_text")?.let { textToHtml(it) } ?: ""
+            val identity = item.str("id") ?: original ?: (headline + "\n" + html).takeIf(String::isNotBlank) ?: return@mapNotNull null
+            val id = "local/" + localHash(feed.id + "\n" + identity)
+            val image = item.str("image") ?: item.str("banner_image")
+                ?: item.get("attachments")?.takeIf { it.isJsonArray }?.asJsonArray?.firstNotNullOfOrNull { attachment ->
+                    attachment.takeIf { it.isJsonObject }?.asJsonObject?.takeIf { it.str("mime_type")?.startsWith("image/") == true }?.str("url")
+                }
+            val mapped = ArticleMapper.map(Item(id = id, title = headline, content = Content(html),
+                alternate = original?.let { listOf(Link(it)) },
+                enclosure = image?.let { listOf(Link(it, "image/*")) },
+                origin = Origin(feed.id, feed.title, home)), mapOf(feed.id to subscription), home)
+            mapped?.copy(topic = feed.title, local = true)?.let { LocalEntry(it, nowMicros) }
+        }.distinctBy { it.article.id }
+        return feed to entries
+    }
+
+    private fun JsonObject.str(key: String): String? = get(key)?.takeIf { it.isJsonPrimitive }?.asString?.takeIf(String::isNotBlank)
+    private fun textToHtml(text: String): String = text.split(Regex("\\n{2,}")).filter(String::isNotBlank).joinToString("") { paragraph ->
+        "<p>" + paragraph.trim().replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\n", "<br>") + "</p>"
+    }
+
     fun parse(xml: String, url: String, nowMicros: Long, baseUrl: String = url): Pair<LocalFeed, List<LocalEntry>> {
         val document = Jsoup.parse(xml, baseUrl, Parser.xmlParser())
         val root = document.children().firstOrNull { it.normalName() in setOf("rss", "feed", "rdf:rdf") }
-            ?: throw FreshRssProblem("This URL is not an RSS or Atom feed. Enter its XML feed URL.")
+            ?: throw FreshRssProblem("This URL is not an RSS, Atom or JSON feed. Enter the feed URL.")
         val atom = root.normalName() == "feed"
         val container = if (atom) root else root.children().firstOrNull { it.normalName() == "channel" } ?: root
         val title = container.children().firstOrNull { it.normalName() == "title" }?.text().orEmpty()
@@ -101,7 +148,7 @@ class LocalFeedRepository(private val store: LocalFeedStore,
     private fun fetch(url: String): Pair<LocalFeed, List<LocalEntry>> {
         var current = validated(url)
         repeat(6) {
-            http.newCall(Request.Builder().url(current).header("Accept", "application/atom+xml, application/rss+xml, application/xml, text/xml").build())
+            http.newCall(Request.Builder().url(current).header("Accept", "application/feed+json, application/json, application/atom+xml, application/rss+xml, application/xml, text/xml").build())
                 .execute().use { response ->
                     if (response.code in 300..399) {
                         val next = response.header("Location")?.let { response.request.url.resolve(it) }
@@ -115,7 +162,7 @@ class LocalFeedRepository(private val store: LocalFeedStore,
                         val source = body.source()
                         if (source.request(5_000_001)) throw FreshRssProblem("Feed is too large (maximum 5 MB).")
                         // Keep the subscription's original URL and stable IDs across redirects.
-                        return LocalFeedParser.parse(body.string(), url, nowMillis() * 1000, response.request.url.toString())
+                        return LocalFeedParser.parseFeed(body.string(), response.header("Content-Type"), url, nowMillis() * 1000, response.request.url.toString())
                     }
                 }
         }

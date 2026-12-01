@@ -31,6 +31,27 @@ class LocalFeedsTest {
         assertNotEquals(stories.single().article.id, a.id)
         assertEquals(a.id, LocalFeedParser.parse(atom, "https://example.org/atom", 200).second.single().article.id)
     }
+    @Test fun jsonFeedMapsContentImageAndStableScopedIds() {
+        val json = """{"version":"https://jsonfeed.org/version/1.1","title":"JSON News","home_page_url":"https://example.org/","items":[
+            {"id":"a1","url":"https://example.org/a1","title":"Hello","content_html":"<p>Body <b>x</b></p><script>bad()</script>","image":"https://example.org/i.jpg"}]}"""
+        val (feed, stories) = LocalFeedParser.parseFeed(json, "application/feed+json", "https://example.org/feed.json", 100)
+        assertEquals("JSON News", feed.title)
+        val article = stories.single().article
+        assertEquals("https://example.org/a1", article.originalUrl)
+        assertEquals(listOf("Body x"), article.paragraphs)
+        assertEquals("https://example.org/i.jpg", article.imageUrl)
+        assertTrue(article.local)
+        assertEquals(article.id, LocalFeedParser.parseFeed(json, null, "https://example.org/feed.json", 200).second.single().article.id)
+    }
+    @Test fun jsonFeedSniffedWithoutContentTypeAndTreatsTextAsText() {
+        val json = """{"version":"https://jsonfeed.org/version/1","title":"T","items":[{"id":"1","content_text":"1 < 2 & 3"}]}"""
+        val stories = LocalFeedParser.parseFeed(json, null, "https://example.org/x", 0).second
+        assertEquals(listOf("1 < 2 & 3"), stories.single().article.paragraphs)
+    }
+    @Test fun rejectsJsonThatIsNotAJsonFeed() {
+        try { LocalFeedParser.parseFeed("""{"foo":"bar","items":[]}""", "application/json", "https://example.org/x", 0); fail() }
+        catch (_: FreshRssProblem) { }
+    }
     @Test fun rejectsHtmlWithoutFetchingExternalEntities() {
         try { LocalFeedParser.parse("<html><body>Not a feed</body></html>", "https://example.org", 0); fail() }
         catch (_: FreshRssProblem) { }

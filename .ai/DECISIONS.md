@@ -403,3 +403,17 @@ Publish regular/latest v0.14.0 with standard native FlipRSS.apk and same signer;
 - **Surfaced in Settings → Debug.** View (scrollable), Share and Clear. Sharing reuses
   the existing FileProvider (${applicationId}.updates) with a new files-path "debug"
   entry rather than adding a second provider.
+
+## 2026-12-01 — Accept JSON Feed alongside RSS/Atom (Claude, with Rick)
+
+- **JSON Feed support.** The local-feed parser now accepts JSON Feed (jsonfeed.org) in
+  addition to RSS/Atom XML. Format is chosen by Content-Type (``*/json`` or ``+json``)
+  and otherwise by sniffing the first non-whitespace byte ('{'), so feeds served with the
+  wrong content type still work.
+- **Validation.** A body is treated as a JSON Feed only when it parses to an object whose
+  ``version`` contains ``jsonfeed.org`` and which has an ``items`` array; other JSON is
+  rejected with a clear message, avoiding false positives on arbitrary JSON APIs.
+- **Mapping.** Reuses the existing safe ArticleMapper: ``content_html`` passed through as
+  HTML; ``content_text`` HTML-escaped first so markup-looking text renders literally;
+  image from ``image``/``banner_image`` or the first image attachment; item IDs stay
+  stable and feed-scoped, identical to the XML path. Discovery also probes ``/feed.json``.
