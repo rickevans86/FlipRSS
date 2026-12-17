@@ -14,6 +14,7 @@ data class Article(
     val originalUrl: String? = null,
     val topicIds: List<String> = emptyList(),
     val feedId: String? = null,
+    val publishedMillis: Long? = null,
     val initiallyRead: Boolean = false,
     val initiallyStarred: Boolean = false,
     val demo: Boolean = true,

@@ -72,13 +72,28 @@ internal object LocalFeedParser {
                 ?: item.get("attachments")?.takeIf { it.isJsonArray }?.asJsonArray?.firstNotNullOfOrNull { attachment ->
                     attachment.takeIf { it.isJsonObject }?.asJsonObject?.takeIf { it.str("mime_type")?.startsWith("image/") == true }?.str("url")
                 }
+            val published = parseDate(item.str("date_published"))
             val mapped = ArticleMapper.map(Item(id = id, title = headline, content = Content(html),
                 alternate = original?.let { listOf(Link(it)) },
                 enclosure = image?.let { listOf(Link(it, "image/*")) },
-                origin = Origin(feed.id, feed.title, home)), mapOf(feed.id to subscription), home)
+                origin = Origin(feed.id, feed.title, home), published = published?.let { it / 1000 }), mapOf(feed.id to subscription), home)
             mapped?.copy(topic = feed.title, local = true)?.let { LocalEntry(it, nowMicros) }
         }.distinctBy { it.article.id }
         return feed to entries
+    }
+
+    /** Parses common feed date formats (RFC-1123 pubDate, ISO-8601 Atom/JSON) to epoch millis. */
+    fun parseDate(raw: String?): Long? {
+        val value = raw?.trim()?.takeIf(String::isNotBlank) ?: return null
+        val attempts = listOf<() -> java.time.Instant>(
+            { java.time.OffsetDateTime.parse(value, java.time.format.DateTimeFormatter.RFC_1123_DATE_TIME).toInstant() },
+            { java.time.OffsetDateTime.parse(value).toInstant() },
+            { java.time.Instant.parse(value) },
+            { java.time.LocalDateTime.parse(value, java.time.format.DateTimeFormatter.ISO_LOCAL_DATE_TIME).toInstant(java.time.ZoneOffset.UTC) },
+            { java.time.LocalDate.parse(value).atStartOfDay().toInstant(java.time.ZoneOffset.UTC) },
+        )
+        for (attempt in attempts) runCatching { return attempt().toEpochMilli() }
+        return null
     }
 
     private fun JsonObject.str(key: String): String? = get(key)?.takeIf { it.isJsonPrimitive }?.asString?.takeIf(String::isNotBlank)
@@ -108,10 +123,11 @@ internal object LocalFeedParser {
                 ?: (headline + "\n" + html).takeIf(String::isNotBlank) ?: return@mapNotNull null
             val id = "local/" + localHash(feed.id + "\n" + identity)
             val enclosure = node.children().firstOrNull { it.normalName() == "enclosure" && it.attr("type").startsWith("image/") }
+            val published = parseDate(child("pubdate", "dc:date", "published", "updated", "date")?.text())
             val mapped = ArticleMapper.map(Item(id = id, title = headline, content = Content(html),
                 alternate = original?.let { listOf(Link(it)) },
                 enclosure = enclosure?.let { listOf(Link(it.attr("url"), it.attr("type"))) },
-                origin = Origin(feed.id, feed.title, baseUrl)), mapOf(feed.id to subscription), baseUrl)
+                origin = Origin(feed.id, feed.title, baseUrl), published = published?.let { it / 1000 }), mapOf(feed.id to subscription), baseUrl)
             mapped?.copy(topic = feed.title, local = true)?.let { LocalEntry(it, nowMicros) }
         }.distinctBy { it.article.id }
         return feed to entries

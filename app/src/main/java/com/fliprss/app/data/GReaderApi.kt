@@ -47,6 +47,6 @@ internal data class Origin(val streamId: String? = null, val title: String? = nu
 internal data class Item(val id: String? = null, val title: String? = null,
     val categories: List<String>? = null, val summary: Content? = null, val content: Content? = null,
     val canonical: List<Link>? = null, val alternate: List<Link>? = null,
-    val enclosure: List<Link>? = null, val origin: Origin? = null,
+    val enclosure: List<Link>? = null, val origin: Origin? = null, val published: Long? = null,
     @SerializedName("media:content") val mediaContent: JsonElement? = null,
     @SerializedName("media:group") val mediaGroup: JsonElement? = null)

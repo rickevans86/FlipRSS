@@ -429,3 +429,17 @@ Rick explicitly approved creating a new key after being informed existing instal
 ## 2026-12-01 — Verify migration release and preserve private recovery key (#57, Codex)
 
 After Rick explicitly authorized the new signing identity, publish regular/latest v0.15.0 with clear reinstall/local-data warning for older versions. Verify downloaded native bytes/metadata/checksum/certificate, and all17 historical digests. Preserve old releases unchanged. Private backup archive is owner-only, outside Git/public assets; future signer must match b1cd30bb2f4bc2aee4a5124a61178dd07bd6eceb29c4042e7b20f38bf9b67821. GitHub merge API stalled, so use normal history-preserving Git merge/push; publisher runs from verified branch with app/publisher identical to main. No code rebuild for signing-only changes and no claim of physical installation testing.
+
+## 2026-12-18 — Published date on articles (Claude, with Rick)
+
+- **One date field, all sources.** Article gains publishedMillis, populated uniformly:
+  FreshRSS GReader `published` (epoch seconds), RSS/Atom date elements, and JSON Feed
+  `date_published`. Local feeds pass seconds into the shared Item so ArticleMapper does the
+  single seconds→millis conversion.
+- **Lenient date parsing.** LocalFeedParser.parseDate tries RFC-1123 (RSS pubDate) then
+  ISO-8601 (Atom/JSON/dc:date) and a couple of fallbacks; unparseable/missing dates yield
+  null rather than failing the feed. XML lookups use lowercased tag names (Jsoup normalName),
+  e.g. "pubdate".
+- **Badge formatting.** Relative for today (JUST NOW / Xm ago / Xh ago), "d MMM" within the
+  current year, "d MMM yyyy" otherwise, shown in the existing uppercase meta line. Articles
+  without a date show no badge and no dangling separator.

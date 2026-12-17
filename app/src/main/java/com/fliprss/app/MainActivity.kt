@@ -350,7 +350,7 @@ private val Red = Color(0xFFB83224)
             Text(article.title, fontFamily = FontFamily.Serif, fontWeight = FontWeight.Medium,
                 fontSize = if (hero) 30.sp else 22.sp, lineHeight = if (hero) 34.sp else 26.sp, maxLines = 4, overflow = TextOverflow.Ellipsis)
             if (hero) Text(article.summary, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Text("${if (article.local || article.demo) "FlipRSS" else "FreshRSS"} · ${article.source} · ${article.minutes} MIN READ", fontSize = 9.sp, lineHeight = 14.sp, letterSpacing = .4.sp,
+            Text("${if (article.local || article.demo) "FlipRSS" else "FreshRSS"} · ${article.source}${publishedBadge(article.publishedMillis)} · ${article.minutes} MIN READ", fontSize = 9.sp, lineHeight = 14.sp, letterSpacing = .4.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
@@ -364,7 +364,7 @@ private val Red = Color(0xFFB83224)
                 fontSize = 18.sp, lineHeight = 22.sp, maxLines = 3, overflow = TextOverflow.Ellipsis)
             Text(article.summary, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 2, overflow = TextOverflow.Ellipsis)
-            Text("${if (article.local || article.demo) "FlipRSS" else "FreshRSS"} · ${article.source} · ${article.minutes} MIN READ${if (article.id in state.readIds) " · READ" else ""}",
+            Text("${if (article.local || article.demo) "FlipRSS" else "FreshRSS"} · ${article.source}${publishedBadge(article.publishedMillis)} · ${article.minutes} MIN READ${if (article.id in state.readIds) " · READ" else ""}",
                 fontSize = 9.sp, lineHeight = 14.sp, letterSpacing = .4.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -372,6 +372,21 @@ private val Red = Color(0xFFB83224)
             SaveButton(article, state, library)
         }
     }
+}
+private fun publishedBadge(millis: Long?): String {
+    if (millis == null) return ""
+    val zone = java.time.ZoneId.systemDefault()
+    val date = java.time.Instant.ofEpochMilli(millis).atZone(zone)
+    val now = java.time.ZonedDateTime.now(zone)
+    val label = when {
+        date.toLocalDate() == now.toLocalDate() -> {
+            val mins = java.time.Duration.between(date, now).toMinutes().coerceAtLeast(0)
+            when { mins < 1L -> "JUST NOW"; mins < 60L -> "${mins}M AGO"; else -> "${mins / 60}H AGO" }
+        }
+        date.year == now.year -> date.format(java.time.format.DateTimeFormatter.ofPattern("d MMM")).uppercase()
+        else -> date.format(java.time.format.DateTimeFormatter.ofPattern("d MMM yyyy")).uppercase()
+    }
+    return " · $label"
 }
 @Composable private fun SaveButton(article: Article, state: LibraryState, library: LibraryViewModel) {
     val saved = article.id in state.savedIds
@@ -463,7 +478,7 @@ private val Red = Color(0xFFB83224)
                         Text(article.title, fontFamily = FontFamily.Serif, fontSize = 36.sp, lineHeight = 40.sp)
                         if (article.demo && article.summary.isNotBlank()) Text(article.summary, style = MaterialTheme.typography.titleMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        Text("${if (article.demo) "DEMO EDITORIAL" else article.source} · ${article.minutes} MIN READ", fontSize = 10.sp, letterSpacing = 1.sp)
+                        Text("${if (article.demo) "DEMO EDITORIAL" else article.source}${publishedBadge(article.publishedMillis)} · ${article.minutes} MIN READ", fontSize = 10.sp, letterSpacing = 1.sp)
                         HorizontalDivider()
                         if (!article.demo && article.originalUrl != null && page == pager.currentPage) {
                             val matched = articleContent.key == original.contentKey()

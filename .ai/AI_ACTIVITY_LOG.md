@@ -442,3 +442,16 @@ AI: Codex, #57. Rick explicitly instructed new key after reinstall/local-data-lo
 ## 2026-12-01 — Published owner-approved new-key v0.15.0 (#57, Codex)
 
 AI: Codex, #57. Rick explicitly approved new key after reinstall/local-data-loss warning. Dedicated RSA3072 identity certificateSHA256b1cd30bb2f4bc2aee4a5124a61178dd07bd6eceb29c4042e7b20f38bf9b67821; private owner backup supplied in chat, not Git/public release. #59 integrated main b388a89 through normal Git merge after API timeout/merge-already-in-progress; GitHub confirms merged. Cancelled own publisher46663816638 from old main; successful publisher46664320021 used verified release branch4571025. Regular/latest native FlipRSS.apk 267614956 bytes SHA256fe00d8a6304c0ffc6ac21c2e4e79f8ad69ad3fd205a607ffbaffa17e381b5c8f. All17 release native assets/digests verified; downloaded v0.15 APK/build-info/checksum/new certificate match signed build. Source767587a/app15aade4 unchanged;123 JVM tests each variant/build/lint0errors17warnings/instrumentation compilation/9 publisher tests remain valid, payload entry hashes unchanged aside signing metadata.720 assets/39 native libraries/signature/alignment/package/SDK/ABI checked. Claude #55/#56 feature authorship/history preserved. Source and binary branches synchronized; signed artifact0aceca4 never merged. Reinstall warning leads release notes; owner must retain private backup for future compatible updates. Device/install/crash/share/JSON subscription tests and independent review NOT RUN. Task closed, claims clear, records synchronized.
+
+- 2026-12-18 — **Claude** — Issue #61, authorized by Rick in-session (direct-to-main).
+  Added a published date under each article. New Article.publishedMillis, populated from
+  FreshRSS GReader (new Item.published epoch seconds → millis in ArticleMapper), RSS/Atom
+  XML (pubDate/dc:date/published/updated/date, RFC-1123 + ISO-8601, via new
+  LocalFeedParser.parseDate) and JSON Feed (date_published). Rendered a date badge in the
+  tile card, list row and reader header (relative for today, "d MMM" this year, "d MMM yyyy"
+  otherwise); no badge when a feed has no date. Files: DemoLibrary.kt, data/GReaderApi.kt,
+  data/ArticleMapper.kt, data/LocalFeeds.kt, MainActivity.kt, test/.../LocalFeedsTest.kt.
+  Tests: Not run (no Android/GeckoView build or device; maven.mozilla.org and dl.google.com
+  blocked). Added LocalFeedsTest date cases. Pushed directly to main per Rick. Code on main
+  only — not built or released (latest published remains v0.15.0). Claude authored this
+  change and does not review it; Rick names the reviewer.

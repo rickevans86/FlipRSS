@@ -55,6 +55,21 @@ class LocalFeedsTest {
         try { LocalFeedParser.parseFeed("""{"foo":"bar","items":[]}""", "application/json", "https://example.org/x", 0); fail() }
         catch (_: FreshRssProblem) { }
     }
+    @Test fun parsesRssPubDateIntoPublishedMillis() {
+        val xml = """<rss><channel><title>T</title><item><title>A</title><link>https://e.org/a</link><guid>a</guid><pubDate>Wed, 02 Oct 2002 13:00:00 GMT</pubDate></item></channel></rss>"""
+        val story = LocalFeedParser.parse(xml, "https://e.org/feed", 0).second.single()
+        assertEquals(java.time.OffsetDateTime.parse("2002-10-02T13:00:00Z").toInstant().toEpochMilli(), story.article.publishedMillis)
+    }
+    @Test fun parsesJsonFeedDatePublishedIntoPublishedMillis() {
+        val json = """{"version":"https://jsonfeed.org/version/1.1","title":"T","items":[{"id":"1","title":"A","content_text":"x","date_published":"2026-12-18T08:00:00Z"}]}"""
+        val story = LocalFeedParser.parseFeed(json, "application/feed+json", "https://e.org/x", 0).second.single()
+        assertEquals(java.time.Instant.parse("2026-12-18T08:00:00Z").toEpochMilli(), story.article.publishedMillis)
+    }
+    @Test fun parseDateReturnsNullForUnparseableOrMissing() {
+        assertNull(LocalFeedParser.parseDate("not a date"))
+        assertNull(LocalFeedParser.parseDate(null))
+        assertNull(LocalFeedParser.parseDate("   "))
+    }
     @Test fun rejectsHtmlWithoutFetchingExternalEntities() {
         try { LocalFeedParser.parse("<html><body>Not a feed</body></html>", "https://example.org", 0); fail() }
         catch (_: FreshRssProblem) { }

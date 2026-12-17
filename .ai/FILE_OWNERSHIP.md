@@ -1,4 +1,3 @@
 # FILE_OWNERSHIP
 
-No in-progress claims. #57 signed v0.15.0 published and download-verified.
-Private signing key/password/backup must never be committed or published.
+No in-progress task claims. #61 (published date) implemented and pushed directly to main (Claude); files released.

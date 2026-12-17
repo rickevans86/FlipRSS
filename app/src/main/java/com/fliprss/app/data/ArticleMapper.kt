@@ -35,7 +35,7 @@ internal object ArticleMapper {
             title = plain(item.title.orEmpty()).ifBlank { "Untitled article" }, summary = text.take(220),
             image = "", minutes = ceil(text.split(Regex("\\s+")).size / 200.0).toInt().coerceAtLeast(1),
             paragraphs = paragraphs, imageUrl = image, originalUrl = original,
-            topicIds = topics, feedId = item.origin?.streamId,
+            topicIds = topics, feedId = item.origin?.streamId, publishedMillis = item.published?.let { it * 1000 },
             initiallyRead = categoryIds.any { it.endsWith("/state/com.google/read") },
             initiallyStarred = categoryIds.any { it.endsWith("/state/com.google/starred") }, demo = false)
     }
