@@ -466,3 +466,13 @@ AI: Codex, #57. Rick explicitly approved new key after reinstall/local-data-loss
   Dec 17). Release publishing (publish-previews.yml) already ubuntu-latest and unchanged — this
   does not build/sign a release. YAML validated; real verification is the triggered GitHub
   Actions run. Pushed directly to main per Rick. Claude authored; Rick names the reviewer.
+
+- 2026-12-19 — **Claude** — Follow-up to #62 (direct-to-main). First GitHub-hosted run
+  failed at android-actions/setup-android@v3 ("Failed to find package 'tools'" — the action's
+  default `tools platform-tools` includes the removed legacy `tools` package). Pinned
+  `packages: platform-tools` on both setup-android steps (build + reading-flow). New run
+  (4e5b651): build job GREEN — ./gradlew testDebugUnitTest lintDebug assembleDebug passed, so
+  all accumulated Kotlin (crash log #55, JSON Feed #56, published date #61, browser compaction,
+  uBlock) compiles and unit tests pass on CI for the first time; debug APK artifact uploaded.
+  reader-dom GREEN. reading-flow (emulator connected tests) now actually runs on ubuntu-latest
+  (was skipped on the Windows host). CI is unblocked and building on GitHub-hosted runners.

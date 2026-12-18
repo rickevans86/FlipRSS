@@ -11,7 +11,7 @@ Files changed: .github/workflows/android.yml.
 
 Release publishing: publish-previews.yml was already ubuntu-latest and still publishes a pre-built, pre-signed APK from .release/previews.json — unchanged. This change only fixes the stuck build/test CI; it does not build or sign a release.
 
-Tests: workflow YAML validated (parses; all three jobs ubuntu-latest). The real check is the GitHub Actions run triggered by this push to main — watch that build/reading-flow/reader-dom now start on GitHub-hosted runners instead of queueing. The pending builds for #61 (published date) and earlier land in this run.
+Follow-up fix: the first GitHub-hosted run failed at android-actions/setup-android@v3 (removed legacy 'tools' package); pinned packages: platform-tools on both setup-android steps (commit 4e5b651). Result: build job GREEN — testDebugUnitTest + lintDebug + assembleDebug all pass, so every accumulated Kotlin change (crash log, JSON Feed, published date, browser compaction, uBlock) compiles and unit-tests pass on CI for the first time; debug APK uploaded. reader-dom GREEN. reading-flow emulator tests now run on ubuntu-latest (were skipped on Windows).
 
 Status: pending code on main not yet released includes #61 (published date), #55 (crash log) and #56 (JSON Feed) are already in v0.15.0. Latest published release v0.15.0.
 
