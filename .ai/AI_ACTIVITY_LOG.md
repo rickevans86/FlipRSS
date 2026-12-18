@@ -455,3 +455,14 @@ AI: Codex, #57. Rick explicitly approved new key after reinstall/local-data-loss
   blocked). Added LocalFeedsTest date cases. Pushed directly to main per Rick. Code on main
   only — not built or released (latest published remains v0.15.0). Claude authored this
   change and does not review it; Rick names the reviewer.
+
+- 2026-12-18 — **Claude** — Issue #62, authorized by Rick in-session (direct-to-main).
+  Moved Android CI off the offline self-hosted runner. .github/workflows/android.yml: build
+  job [SelfHosted, Windows] → ubuntu-latest (PowerShell steps converted to bash; .\gradlew.bat
+  → ./gradlew); reading-flow emulator job SelfHosted → ubuntu-latest with an Enable-KVM step
+  (its X64/Linux if-guard now passes, so connected tests run instead of being skipped);
+  reader-dom unchanged. No job depends on the self-hosted runner now; GeckoView + Android SDK
+  resolve on GitHub-hosted runners. Fixes pushes queuing indefinitely (25ca755 queued since
+  Dec 17). Release publishing (publish-previews.yml) already ubuntu-latest and unchanged — this
+  does not build/sign a release. YAML validated; real verification is the triggered GitHub
+  Actions run. Pushed directly to main per Rick. Claude authored; Rick names the reviewer.

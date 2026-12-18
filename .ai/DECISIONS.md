@@ -443,3 +443,17 @@ After Rick explicitly authorized the new signing identity, publish regular/lates
 - **Badge formatting.** Relative for today (JUST NOW / Xm ago / Xh ago), "d MMM" within the
   current year, "d MMM yyyy" otherwise, shown in the existing uppercase meta line. Articles
   without a date show no badge and no dangling separator.
+
+## 2026-12-18 — Android CI on GitHub-hosted runners (Claude, with Rick)
+
+- **Build off the self-hosted runner.** The Android build/test job was pinned to
+  [SelfHosted, Windows]; when that runner is offline every push queues forever with no error.
+  Moved build and the emulator reading-flow job to ubuntu-latest so CI no longer depends on
+  Rick's Windows box. GeckoView (maven.mozilla.org) and the Android SDK are available on
+  GitHub-hosted runners.
+- **Emulator tests now actually run.** reading-flow's guard (X64 + Linux/macOS) skipped on the
+  Windows host; on ubuntu-latest it runs, with the standard Enable-KVM step for hardware accel.
+- **Release path unchanged.** publish-previews.yml was already ubuntu-latest and still publishes
+  a pre-built, pre-signed APK; building/signing the APK still happens off-CI. Self-hosted
+  runners remain an option (Rick's GitHub_Actions project) but are no longer a hard dependency
+  for CI to run.

@@ -1,18 +1,18 @@
 # HANDOFF
 
-AI responsible: Claude. Issue #61, authorized by Rick in-session (direct-to-main; owner-merge rule overridden). Claude authored this change and does not review it — Rick names the reviewer. No other AI changes/overlapping claims since v0.15.0 / main ce27df4; #61 closed.
+AI responsible: Claude. Issue #62, authorized by Rick in-session (direct-to-main). Claude authored this change and does not review it — Rick names the reviewer.
 
-Completed (published date under each article):
-- Added `publishedMillis: Long?` to Article.
-- Populated from every feed source: FreshRSS GReader (new `Item.published`, epoch seconds → millis in ArticleMapper); RSS/Atom XML (parse pubDate / dc:date / published / updated / date, RFC-1123 + ISO-8601, via new LocalFeedParser.parseDate); JSON Feed (date_published).
-- Rendered a date badge in the meta line of the tile card, the list row and the reader header: relative for today (e.g. 2H AGO / 15M AGO / JUST NOW), "d MMM" within this year, "d MMM yyyy" otherwise. Articles with no feed date render no badge (no dangling separator).
+Completed (unblock CI — GitHub-hosted runners):
+- The Android `build` job was pinned to runs-on [SelfHosted, Windows]; with that runner offline, pushes sat queued indefinitely (commit 25ca755 queued since ~21:09 Dec 17; earlier pushes too).
+- .github/workflows/android.yml: build → ubuntu-latest (PowerShell steps converted to bash: $GITHUB_OUTPUT echo, removed shell: powershell, .\gradlew.bat → ./gradlew). reading-flow (emulator connected tests) → ubuntu-latest with the standard Enable-KVM step; its if-guard (X64 + Linux/macOS) now passes so the emulator tests actually run (previously skipped on the Windows host). reader-dom already ubuntu-latest, unchanged.
+- No job now depends on the self-hosted runner. GeckoView (maven.mozilla.org) and the Android SDK resolve on GitHub-hosted runners.
 
-Files changed: DemoLibrary.kt (Article.publishedMillis); data/GReaderApi.kt (Item.published); data/ArticleMapper.kt (map published→millis); data/LocalFeeds.kt (parseDate + XML/JSON wiring); MainActivity.kt (publishedBadge + 3 meta lines); test/.../LocalFeedsTest.kt.
+Files changed: .github/workflows/android.yml.
 
-Tests: NOT RUN in authoring environment (no Android SDK; maven.mozilla.org / dl.google.com blocked, so Gradle cannot resolve GeckoView/SDK here). Added LocalFeedsTest cases (RSS pubDate + JSON date_published → publishedMillis; parseDate null for junk/empty/null). Needs SelfHosted CI build + on-device check.
+Release publishing: publish-previews.yml was already ubuntu-latest and still publishes a pre-built, pre-signed APK from .release/previews.json — unchanged. This change only fixes the stuck build/test CI; it does not build or sign a release.
 
-Release status: code is on main only. Latest PUBLISHED release remains v0.15.0; #61 is NOT built or released. Claude cannot build/sign here.
+Tests: workflow YAML validated (parses; all three jobs ubuntu-latest). The real check is the GitHub Actions run triggered by this push to main — watch that build/reading-flow/reader-dom now start on GitHub-hosted runners instead of queueing. The pending builds for #61 (published date) and earlier land in this run.
 
-Blockers: Windows CI queue / SelfHosted runner behaviour unchanged (not touched). Production signing per the v0.15.0 new-key setup (not changed here).
+Status: pending code on main not yet released includes #61 (published date), #55 (crash log) and #56 (JSON Feed) are already in v0.15.0. Latest published release v0.15.0.
 
-Next action: Rick/Codex build the next release including #61 and verify on device — confirm FreshRSS, RSS, Atom and JSON feeds show a sensible date in the feed list and reader; confirm feeds without dates show no empty separator. Shared records updated: Yes. Remote main synchronization: Confirmed. Reviewer: Rick to name (not Claude).
+Next action: confirm the new run on main goes green on GitHub-hosted runners; if the emulator job is flaky/slow, consider dropping reading-flow back to a manual/scheduled trigger. Reviewer: Rick to name (not Claude). Remote main sync: Confirmed. Shared records updated: Yes.

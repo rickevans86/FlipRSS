@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   build:
-    runs-on: [SelfHosted, Windows]
+    runs-on: ubuntu-latest
     timeout-minutes: 30
     outputs:
       host-os: ${{ steps.host.outputs.os }}
@@ -15,26 +15,23 @@ jobs:
     steps:
       - name: Report runner platform
         id: host
-        shell: powershell
         run: |
-          "os=$env:RUNNER_OS" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
-          "arch=$env:RUNNER_ARCH" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
-          Write-Host "Runner platform: $env:RUNNER_OS / $env:RUNNER_ARCH"
+          echo "os=$RUNNER_OS" >> "$GITHUB_OUTPUT"
+          echo "arch=$RUNNER_ARCH" >> "$GITHUB_OUTPUT"
+          echo "Runner platform: $RUNNER_OS / $RUNNER_ARCH"
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
       - name: Test release publisher
         run: node --test .github/scripts/publish-releases.test.cjs
-        shell: powershell
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
       - uses: android-actions/setup-android@v3
       - uses: gradle/actions/setup-gradle@v4
-      - run: .\gradlew.bat testDebugUnitTest lintDebug assembleDebug
-        shell: powershell
+      - run: ./gradlew testDebugUnitTest lintDebug assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: FlipRSS-debug
@@ -45,9 +42,14 @@ jobs:
     if: >-
       needs.build.outputs.host-arch == 'X64' &&
       (needs.build.outputs.host-os == 'Linux' || needs.build.outputs.host-os == 'macOS')
-    runs-on: SelfHosted
+    runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with:
