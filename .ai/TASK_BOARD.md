@@ -1,9 +1,10 @@
 # TASK_BOARD
 
-Updated 2026-12-22 by Codex from live GitHub Issues (including #66 status change).
+Updated 2026-12-22 by Codex from live GitHub Issues.
 
-- #63 — ai:codex, status:review; token login implemented in PR #64. Debug unit/lint/build/reader DOM and both direct token-form UI tests passed; full emulator suite fails pre-existing #65.
-- #65 — ai:codex, status:review; Rick-assigned fix in PR68. Debug unit/lint/build passed, emulator pending; integrated into PR67 release branch for rebuild.
-- #66 — ai:codex, status:blocked; PR #67 stacked on #64. Versioned unsigned release candidate built and passed release JVM/lint/assembly/all720 asset checks in51089127161. Original v0.15.0 private signer unavailable; current workflows need signing integration. Owner-requested GitHub secret template ZIP supplied; no actual secrets/keys or new release.
+- #63 — Add FreshRSS API-token sign-in and support API-root URLs. ai:codex, status:review.
+- #65 — Fix existing Settings FlowRow runtime crash found by emulator CI. ai:codex, status:review.
+- #66 — Build and publish API-token update using the existing release signing key. ai:codex, status:blocked.
+- #69 — Resolve remaining discovery emulator assertions after Settings fix. Unassigned/proposed.
 
-No main merge performed; latest published v0.15.0 unchanged.
+#65/PR68 Settings regressions and all8 reading-flow cases pass;2 discovery assertions remain (#69). Fix integrated in #66/PR67; release tests/lint/build/all720 assets pass (51101401099). New unsigned artifact17563709197 supersedes old pre-fix candidate; publication blocked on original signer/workflow integration. No main merge/release.
