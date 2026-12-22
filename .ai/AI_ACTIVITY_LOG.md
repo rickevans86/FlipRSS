@@ -476,3 +476,5 @@ AI: Codex, #57. Rick explicitly approved new key after reinstall/local-data-loss
   uBlock) compiles and unit tests pass on CI for the first time; debug APK artifact uploaded.
   reader-dom GREEN. reading-flow (emulator connected tests) now actually runs on ubuntu-latest
   (was skipped on the Windows host). CI is unblocked and building on GitHub-hosted runners.
+
+- 2026-12-22 — **Codex** — Rick assigned #65 Settings crash after phone reproduction. Claimed existing unassigned issue; branch codex/65-settings-crash from main9400d15. Replaced theme/layout/crash-log FlowRow calls with stable wrapping Layout (including RTL placement), no dependency upgrades. Added saved-crash view/clear and large-font theme/layout emulator tests. git diff --check passed; hosted validation pending. #63/PR64 and #66/PR67 remain separate; pre-fix release candidate must be rebuilt after this fix. No main merge/release/independent review.

@@ -1,11 +1,9 @@
 # TASK_BOARD
 
-Updated 2026-12-18 by Claude. Live issue board: no open Issues; claims clear.
+Updated 2026-12-22 by Codex from live GitHub Issues.
 
-- #62 (ai:claude) — Run Android CI on GitHub-hosted runners (build + emulator reading-flow
-  moved off the offline [SelfHosted, Windows] runner to ubuntu-latest; Enable-KVM added).
-  Unblocks builds that had been queuing since Dec 17. Pushed directly to main; closed.
-- #61 (ai:claude) — Published date under each article. On main; closed; not yet released.
+- #63 — ai:codex, status:review; token login in PR64.
+- #65 — ai:codex, status:in-progress → review on PR creation. Rick assigned Settings crash; all experimental FlowRow calls replaced with stable wrapping layout. Regression emulator checks pending. Branch codex/65-settings-crash.
+- #66 — ai:codex, status:blocked; PR67 unsigned release candidate built, private signing backup unavailable. Must integrate #65 and rebuild before publishing.
 
-v0.15.0 (latest published) shipped the crash log (#55) and JSON Feed support (#56).
-Release publishing workflow stays on ubuntu-latest and still consumes a pre-built, signed APK.
+No main merge; latest published release remains v0.15.0.

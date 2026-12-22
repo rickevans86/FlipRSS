@@ -1,5 +1,7 @@
 # PROJECT_STATE
 
+Settings crash fix (Codex #65, 2026-12-22): Rick assigned the reproduced Settings crash. Removed all three experimental FlowRow call sites (theme/layout/crash controls), replacing them with a wrapping Layout using stable Compose APIs. Added saved-crash view/clear and large-text emulator regressions. No dependency upgrades or main merge. Branch codex/65-settings-crash; hosted validation pending. Related pending work: #63/PR64 token login; #66/PR67 unsigned candidate built but signed publication blocked on original v0.15.0 key.
+
 AI responsible: Codex, task #57. Claude authored #55 crash log and #56 JSON Feed; Codex built, fixed BOM lint, and is publishing. Rick explicitly approved “Create a new signing key” after being told this requires reinstalling and may lose local data. Previous signing blocker is resolved by this owner-approved identity change, not by recovering the old key. Source/feature code is unchanged since validated767587a. Task #57 completed/closed. PR #59 integrated on main via normal Git merge b388a893dd2f2b50ca4630cb00b87a2305765885 after GitHub merge API timeout/stalled response; GitHub confirms merged. Final records branch codex/57-published-records changes no app code.
 
 Regular/latest native v0.15.0/code19 PUBLISHED. Hosted publisher46664320021 SUCCESS from verified release branch4571025 (app/publisher matched main). All17 native releases have APK/checksum/build-info and matching APK digests. Latest native APK bytes/metadata/checksum AND new signer downloaded/verified.
