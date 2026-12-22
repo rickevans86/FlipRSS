@@ -1,3 +1,3 @@
 # FILE_OWNERSHIP
 
-No active file claims. Codex #66 release candidate implementation complete on `codex/66-release-candidate`, awaiting CI and restoration of existing signing backup before signing/publication. #63 awaits review in PR #64; #65 unassigned.
+No active file claims. Codex #66 candidate built in PR #67; signing/publication blocked on original private backup and signing integration. #63 awaits review in PR #64; #65 unassigned.
