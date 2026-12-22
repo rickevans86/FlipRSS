@@ -80,13 +80,19 @@ class LibraryController(private val scope: CoroutineScope, private val connector
         }
     }
 
-    fun connect(server: String, username: String, password: String, allowHttp: Boolean) {
+    fun connect(server: String, username: String, password: String, allowHttp: Boolean) =
+        connectAccount { connector.login(server, username, password, allowHttp) }
+
+    fun connectWithApiKey(server: String, apiKey: String, allowHttp: Boolean) =
+        connectAccount { connector.loginWithApiKey(server, apiKey, allowHttp) }
+
+    private fun connectAccount(authenticate: suspend () -> FreshRssSession) {
         val attempt = ++accountAttempt
         accountJob?.cancel()
         mutable.update { it.copy(connecting = true, restoring = false, loginError = null) }
         accountJob = scope.launch {
             try {
-                val session = connector.login(server, username, password, allowHttp)
+                val session = authenticate()
                 sessionMutex.withLock { if (attempt == accountAttempt) sessions.save(session) }
                 if (attempt == accountAttempt) install(session)
             } catch (cancelled: CancellationException) { throw cancelled }

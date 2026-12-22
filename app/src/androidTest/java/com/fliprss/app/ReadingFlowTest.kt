@@ -57,6 +57,22 @@ class ReadingFlowTest {
         compose.onNodeWithContentDescription("App settings").assertIsDisplayed()
     }
 
+    @Test fun tokenFormNeedsNoUsernameAndClearsSecretOnMethodSwitch() {
+        compose.onNodeWithContentDescription("App settings").performClick()
+        compose.onNodeWithText("Connect FreshRSS (optional)").performScrollTo().performClick()
+        compose.onNodeWithText("API key / token").performClick()
+        compose.onNodeWithText("Username").assertDoesNotExist()
+        compose.onNodeWithText("Sign in").assertIsNotEnabled()
+        compose.onNodeWithText("FreshRSS Auth token").performScrollTo().performTextInput("rick/" + "a".repeat(40))
+        compose.onNodeWithText("FreshRSS Auth token").assert(
+            SemanticsMatcher.keyIsDefined(androidx.compose.ui.semantics.SemanticsProperties.Password))
+        compose.onNodeWithText("Sign in").assertIsEnabled()
+        compose.onNodeWithText("Password").performClick()
+        compose.onNodeWithText("API key / token").performClick()
+        compose.onNodeWithText("Sign in").assertIsNotEnabled()
+        compose.onNodeWithText("Close").performClick()
+    }
+
     @Test fun settingsThemeCanBeChangedAndDefaultsRestored() {
         compose.onNodeWithContentDescription("App settings").performClick()
         compose.onNodeWithText("Dark").performClick()

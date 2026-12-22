@@ -71,6 +71,73 @@ class LibraryControllerTest {
         override fun repository(session: FreshRssSession) = clients.getValue(session.username)
     }
 
+    @Test fun tokenLoginSavesVerifiedSessionAndRestoresWithoutAuthenticatingAgain() = runTest {
+        val repository = FakeRepository(story)
+        val base = Connector(mapOf("rick" to repository))
+        val verified = FreshRssSession("https://example.org/api/greader.php/", "rick", "rick/auth", false)
+        val gate = CompletableDeferred<Unit>()
+        var tokenCalls = 0
+        val connector = object : FreshRssConnector by base {
+            override suspend fun loginWithApiKey(server: String, apiKey: String, allowHttp: Boolean): FreshRssSession {
+                tokenCalls++; gate.await(); return verified
+            }
+        }
+        val sessions = SavedSession()
+        val controller = LibraryController(this, connector, sessions, DemoPrefs())
+        advanceUntilIdle()
+        controller.connectWithApiKey("https://example.org/api/", "rick/auth", false); runCurrent()
+        assertNull(sessions.session)
+        assertNull(controller.state.value.account)
+        gate.complete(Unit); advanceUntilIdle()
+        assertSame(verified, sessions.session)
+        assertEquals("rick", controller.state.value.account?.username)
+        val restored = LibraryController(this, connector, sessions, DemoPrefs())
+        advanceUntilIdle()
+        assertEquals("rick", restored.state.value.account?.username)
+        assertEquals(1, tokenCalls)
+        assertEquals(0, base.logins)
+    }
+
+    @Test fun signOutInvalidatesEvenNonCancellableTokenValidation() = runTest {
+        val repository = FakeRepository(story)
+        val base = Connector(mapOf("rick" to repository))
+        val gate = CompletableDeferred<Unit>()
+        val connector = object : FreshRssConnector by base {
+            override suspend fun loginWithApiKey(server: String, apiKey: String, allowHttp: Boolean): FreshRssSession =
+                withContext(NonCancellable) {
+                    gate.await()
+                    FreshRssSession("https://example.org/api/greader.php/", "rick", "rick/auth", false)
+                }
+        }
+        val sessions = SavedSession()
+        val controller = LibraryController(this, connector, sessions, DemoPrefs())
+        advanceUntilIdle()
+        controller.connectWithApiKey("https://example.org/api/", "rick/auth", false); runCurrent()
+        controller.signOut(); runCurrent()
+        gate.complete(Unit); advanceUntilIdle()
+        assertNull(sessions.session)
+        assertNull(controller.state.value.account)
+        assertFalse(controller.state.value.connecting)
+    }
+
+    @Test fun failedTokenValidationPreservesSavedAccount() = runTest {
+        val repository = FakeRepository(story)
+        val base = Connector(mapOf("rick" to repository))
+        val verified = FreshRssSession("https://example.org/api/greader.php/", "rick", "rick/auth", false)
+        val connector = object : FreshRssConnector by base {
+            override suspend fun loginWithApiKey(server: String, apiKey: String, allowHttp: Boolean): FreshRssSession {
+                throw FreshRssProblem("Token sign-in failed.")
+            }
+        }
+        val sessions = SavedSession().apply { session = verified }
+        val controller = LibraryController(this, connector, sessions, DemoPrefs())
+        advanceUntilIdle()
+        controller.connectWithApiKey("https://example.org/api/", "bad", false); advanceUntilIdle()
+        assertSame(verified, sessions.session)
+        assertEquals("rick", controller.state.value.account?.username)
+        assertNotNull(controller.state.value.loginError)
+    }
+
     @Test fun writesRollbackOnFailureAndDemoStateStaysSeparate() = runTest {
         val repository = FakeRepository(story)
         val preferences = DemoPrefs()

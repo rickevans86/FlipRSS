@@ -1,3 +1,6 @@
 # FILE_OWNERSHIP
 
-No in-progress task claims. #62 (CI on GitHub-hosted runners) implemented and pushed directly to main (Claude); files released.
+Codex — #63 (in progress), branch `codex/63-api-token-login`:
+- `app/src/main/java/com/fliprss/app/AccountDialog.kt`
+- `app/src/main/java/com/fliprss/app/data/{FreshRssModels,GReaderApi,GReaderClient,LibraryController}.kt`
+- Associated JVM/instrumented auth tests; README.md; shared `.ai/` records (final step).
