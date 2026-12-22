@@ -1,3 +1,3 @@
 # FILE_OWNERSHIP
 
-No in-progress task claims. #62 (CI on GitHub-hosted runners) implemented and pushed directly to main (Claude); files released.
+No in-progress file claims. Codex #63 implementation complete in PR #64, branch `codex/63-api-token-login`, awaiting review. #65 is unassigned.

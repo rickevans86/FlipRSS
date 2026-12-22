@@ -1,5 +1,7 @@
 package com.fliprss.app.data
 
+import com.google.gson.JsonParseException
+import com.google.gson.stream.MalformedJsonException
 import java.net.URLEncoder
 import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.Dispatchers
@@ -25,7 +27,8 @@ object FreshRssEndpoint {
         }
         var path = url.encodedPath.trimEnd('/')
         if (path.endsWith("/reader/api/0")) path = path.removeSuffix("/reader/api/0")
-        if (!path.endsWith("/api/greader.php")) path += "/api/greader.php"
+        if (path.endsWith("/api")) path += "/greader.php"
+        else if (!path.endsWith("/api/greader.php")) path += "/api/greader.php"
         return url.newBuilder().encodedPath("$path/").build().toString()
     }
 
@@ -55,6 +58,33 @@ class GReaderConnector(private val client: OkHttpClient = OkHttpClient.Builder()
             ?.removePrefix("Auth=")?.takeIf { it.isNotBlank() && it.none(Char::isISOControl) }
             ?: throw FreshRssProblem("The server did not return a valid GReader login. Check the API URL and that API access is enabled.")
         return FreshRssSession(endpoint, username.trim(), token, allowHttp)
+    }
+
+    override suspend fun loginWithApiKey(server: String, apiKey: String, allowHttp: Boolean): FreshRssSession {
+        // FreshRSS calls this the GReader Auth token. It is not the write/CSRF token.
+        val token = apiKey.trim().removePrefix("GoogleLogin auth=").removePrefix("Auth=")
+        if (token.length > 512 || !Regex("[!-~]+/[a-fA-F0-9]{40}").matches(token) ||
+            token.substringBeforeLast('/').contains('/')) {
+            throw FreshRssProblem("Enter a FreshRSS GReader Auth token (username/key), not an ingress or write token.")
+        }
+        val endpoint = FreshRssEndpoint.normalize(server, allowHttp)
+        val response = try {
+            api(endpoint).userInfo("GoogleLogin auth=$token")
+        } catch (_: JsonParseException) {
+            throw FreshRssProblem("The server did not return FreshRSS account details. Check the API URL and any ingress session requirement.")
+        } catch (_: MalformedJsonException) {
+            throw FreshRssProblem("The server did not return FreshRSS account details. Check the API URL and any ingress session requirement.")
+        }
+        if (response.code() == 401 || response.code() == 403) {
+            response.errorBody()?.close()
+            throw FreshRssProblem("Token sign-in failed. Check your FreshRSS Auth token and API access. Home Assistant ingress may also require its own session.")
+        }
+        response.check(login = true)
+        val username = response.body()?.userName
+        if (username.isNullOrBlank() || username != token.substringBefore('/')) {
+            throw FreshRssProblem("The server did not confirm the FreshRSS account. Check the API URL and Auth token.")
+        }
+        return FreshRssSession(endpoint, username, token, allowHttp)
     }
 
     override fun repository(session: FreshRssSession): FreshRssRepository =

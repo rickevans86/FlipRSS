@@ -20,6 +20,8 @@ data class LibraryScope(val sectionId: String? = null, val savedOnly: Boolean = 
 class FreshRssProblem(message: String, val signInRequired: Boolean = false) : Exception(message)
 interface FreshRssConnector {
     suspend fun login(server: String, username: String, password: String, allowHttp: Boolean): FreshRssSession
+    suspend fun loginWithApiKey(server: String, apiKey: String, allowHttp: Boolean): FreshRssSession =
+        throw FreshRssProblem("This connector does not support token sign-in.")
     fun repository(session: FreshRssSession): FreshRssRepository
 }
 interface FreshRssRepository {

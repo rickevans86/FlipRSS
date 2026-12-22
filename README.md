@@ -11,8 +11,21 @@ a full-screen swipe reader and synchronized saved/read state.
 3. Open FlipRSS and tap **Connect FreshRSS** (or the account icon).
 4. Enter your instance URL, username and API password, then **Sign in**.
 
+Alternatively, select **API key / token** and paste your **FreshRSS GReader Auth
+token** (`username/key`, or the `Auth=…` line returned by ClientLogin). No separate
+username or password is needed. This is a GReader Auth token, not a write/CSRF
+token or an arbitrary Bearer API key. FlipRSS verifies it with the read-only
+`user-info` endpoint before saving it in the same encrypted session store.
+
 An instance URL such as `https://example.org/freshrss/` or the full endpoint
-`https://example.org/freshrss/api/greader.php` works. HTTPS is the default.
+`https://example.org/freshrss/api/greader.php` works, as does an API root ending
+`/api/`. Reverse-proxy prefixes are preserved, including Home Assistant paths such
+as `https://ha.example.test/api/hassio_ingress/example/api/`. The token inside
+that URL routes Home Assistant ingress; it is separate from your FreshRSS Auth
+token. Home Assistant may also require an ingress browser session/cookie, which
+this native client does not establish. If ingress returns a login page or denies
+access, use a directly reachable FreshRSS API URL with valid HTTPS instead.
+HTTPS is the default.
 For a trusted local HTTP instance, explicitly select **Allow unencrypted HTTP**;
 this sends credentials over an unencrypted connection. Certificate validation is
 never bypassed. Redirects are not followed: use your server’s final URL.

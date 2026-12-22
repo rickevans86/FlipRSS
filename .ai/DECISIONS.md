@@ -457,3 +457,5 @@ After Rick explicitly authorized the new signing identity, publish regular/lates
   a pre-built, pre-signed APK; building/signing the APK still happens off-CI. Self-hosted
   runners remain an option (Rick's GitHub_Actions project) but are no longer a hard dependency
   for CI to run.
+
+- 2026-12-22 — **Codex**, #63: FreshRSS key login means the existing GReader Auth token (`username/40-hex-key`, optionally copied as `Auth=` or `GoogleLogin auth=`), not Bearer, ingress-route or write/CSRF tokens. Validate via read-only user-info, match authenticated username, then reuse encrypted session persistence; no credential URL parameters or redirects. API-root URLs ending `/api` append only `/greader.php`; proxy paths remain intact. Home Assistant ingress session/cookie establishment is not implemented; a separately protected ingress route may require a directly reachable FreshRSS API instead.

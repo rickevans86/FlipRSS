@@ -1,18 +1,14 @@
 # HANDOFF
 
-AI responsible: Claude. Issue #62, authorized by Rick in-session (direct-to-main). Claude authored this change and does not review it — Rick names the reviewer.
+Agent: Codex. Task #63, assigned by Rick in chat.
 
-Completed (unblock CI — GitHub-hosted runners):
-- The Android `build` job was pinned to runs-on [SelfHosted, Windows]; with that runner offline, pushes sat queued indefinitely (commit 25ca755 queued since ~21:09 Dec 17; earlier pushes too).
-- .github/workflows/android.yml: build → ubuntu-latest (PowerShell steps converted to bash: $GITHUB_OUTPUT echo, removed shell: powershell, .\gradlew.bat → ./gradlew). reading-flow (emulator connected tests) → ubuntu-latest with the standard Enable-KVM step; its if-guard (X64 + Linux/macOS) now passes so the emulator tests actually run (previously skipped on the Windows host). reader-dom already ubuntu-latest, unchanged.
-- No job now depends on the self-hosted runner. GeckoView (maven.mozilla.org) and the Android SDK resolve on GitHub-hosted runners.
+Completed: masked FreshRSS GReader Auth-token sign-in alongside password login; username resolved via read-only user-info and matched to token identity before existing encrypted session persistence. Existing controller cancellation/account-switch safeguards reused. API-root `/api/` normalization preserves ingress/proxy prefix without duplication. README clarifies Auth vs ingress/write tokens; this client does not establish Home Assistant ingress sessions/cookies.
 
-Files changed: .github/workflows/android.yml.
+Branch/PR: codex/63-api-token-login; https://github.com/rickevans86/FlipRSS/pull/64. App/tests fb974406d626320a9de7baf42e8481aa543f2a7e; following commit updates records only.
+Tests: hosted run https://github.com/rickevans86/FlipRSS/actions/runs/51053972831: testDebugUnitTest, lintDebug, assembleDebug and reader-dom PASS. Both AccountDialogTest emulator tests PASS: token mode needs no username; masking, method-switch/forget clearing and saved-instance restoration excluding the token. Functional/security JVM tests cover endpoint roots/prefixes/ports/escaping, GoogleLogin headers, malformed/rejected tokens, account identity, redirects, validated persistence/restoration, failed replacement and cancellation/sign-out. git diff --check PASS. No local SDK/full JDK; checks ran on existing hosted toolchain. No live owner server/token used.
 
-Release publishing: publish-previews.yml was already ubuntu-latest and still publishes a pre-built, pre-signed APK from .release/previews.json — unchanged. This change only fixes the stuck build/test CI; it does not build or sign a release.
+Outstanding: full reading-flow FAILS on pre-existing SettingsDialog.kt:27 FlowRow NoSuchMethodError, also present in pre-task main run 50391477645. Reported separately as #65 (unassigned/proposed); do not attribute it to the new token tests. The FreshRSS tab has a direct Connect FreshRSS button; the Settings route is affected by #65.
+Next action: Rick names independent reviewer/merges #64 and assigns #65. Codex authored; no independent review claimed. No merge or release performed. Main remains 9400d15.
+Shared records updated: Yes. Remote synchronization: Confirmed.
 
-Follow-up fix: the first GitHub-hosted run failed at android-actions/setup-android@v3 (removed legacy 'tools' package); pinned packages: platform-tools on both setup-android steps (commit 4e5b651). Result: build job GREEN — testDebugUnitTest + lintDebug + assembleDebug all pass, so every accumulated Kotlin change (crash log, JSON Feed, published date, browser compaction, uBlock) compiles and unit-tests pass on CI for the first time; debug APK uploaded. reader-dom GREEN. reading-flow emulator tests now run on ubuntu-latest (were skipped on Windows).
-
-Status: pending code on main not yet released includes #61 (published date), #55 (crash log) and #56 (JSON Feed) are already in v0.15.0. Latest published release v0.15.0.
-
-Next action: confirm the new run on main goes green on GitHub-hosted runners; if the emulator job is flaky/slow, consider dropping reading-flow back to a manual/scheduled trigger. Reviewer: Rick to name (not Claude). Remote main sync: Confirmed. Shared records updated: Yes.
+Earlier work: Claude #61 article dates and #62 hosted runners are on main. Latest published v0.15.0/code19. Signing identity/backup requirements remain in PROJECT_STATE; never create another signing key merely because an ephemeral workspace lacks it.

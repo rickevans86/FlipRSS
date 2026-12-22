@@ -11,6 +11,8 @@ internal interface GReaderApi {
     suspend fun login(@Field("Email") username: String, @Field("Passwd") password: String,
         @Field("service") service: String = "reader",
         @Field("accountType") accountType: String = "HOSTED_OR_GOOGLE"): Response<ResponseBody>
+    @GET("reader/api/0/user-info?output=json")
+    suspend fun userInfo(@Header("Authorization") auth: String): Response<UserInfo>
     @GET("reader/api/0/subscription/list?output=json")
     suspend fun subscriptions(@Header("Authorization") auth: String): Response<SubscriptionList>
     @GET("reader/api/0/tag/list?output=json")
@@ -32,6 +34,7 @@ internal interface GReaderApi {
     suspend fun markAllRead(@Header("Authorization") auth: String, @Field("T") token: String,
         @Field("s") stream: String, @Field("ts") cutoffMicros: String): Response<ResponseBody>
 }
+internal data class UserInfo(val userName: String? = null)
 internal data class QuickAddResult(val numResults: Int? = null, val streamId: String? = null)
 internal data class SubscriptionList(val subscriptions: List<Subscription>? = null)
 internal data class Subscription(val id: String? = null, val title: String? = null,
