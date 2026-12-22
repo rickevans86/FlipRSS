@@ -476,3 +476,9 @@ AI: Codex, #57. Rick explicitly approved new key after reinstall/local-data-loss
   uBlock) compiles and unit tests pass on CI for the first time; debug APK artifact uploaded.
   reader-dom GREEN. reading-flow (emulator connected tests) now actually runs on ubuntu-latest
   (was skipped on the Windows host). CI is unblocked and building on GitHub-hosted runners.
+
+- 2026-12-22 — **Codex** — Rick assigned #65 Settings crash after phone reproduction. Claimed existing unassigned issue; branch codex/65-settings-crash from main9400d15. Replaced theme/layout/crash-log FlowRow calls with stable wrapping Layout (including RTL placement), no dependency upgrades. Added saved-crash view/clear and large-font theme/layout emulator tests. git diff --check passed; hosted validation pending. #63/PR64 and #66/PR67 remain separate; pre-fix release candidate must be rebuilt after this fix. No main merge/release/independent review.
+
+- 2026-12-22 — **Codex**, #65/PR68 validated. Run51100611493: unit/lint/debug build/reader DOM PASS; both new SettingsDialogTest cases and all8 ReadingFlowTest cases PASS. Full emulator job FAILS on2 remaining discovery assertions; reported separately as #69 (unassigned), no claim of full-suite success. Integrated fix into Codex release PR67 (cdff00b);51101401099 release unit/lint/assembly/all720 assets PASS. New unsigned APK267537549 bytes, SHA256 9b3e7e997848de8b3fc0e8490b59218b98f81ab434da9d3d9320ad4e423b9de0, artifact17563709197. Original signer unavailable; no main merge or release.
+
+- 2026-12-22 — **Codex**, #65: integrated release sourcecdff00b also runtime-validated in51101401196: Settings2/2, ReadingFlow8/8 and AccountDialog2/2 PASS; only the same2 discovery assertions (#69) fail. Both release/debug builds, tests/lint/assets completed. No main merge or signed publication.
