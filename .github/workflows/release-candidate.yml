@@ -2,7 +2,12 @@ name: Unsigned release candidate
 on:
   pull_request:
     paths:
-      - app/build.gradle.kts
+      - app/**
+      - scripts/verify-apk-assets.py
+      - build.gradle.kts
+      - gradle.properties
+      - settings.gradle.kts
+      - gradle/**
       - .github/workflows/release-candidate.yml
   workflow_dispatch:
 permissions:
@@ -45,7 +50,7 @@ jobs:
               'sha256': digest, 'bytes': apk.stat().st_size,
               'signed': False, 'publishable': False,
               'requiredCertificateSha256': 'b1cd30bb2f4bc2aee4a5124a61178dd07bd6eceb29c4042e7b20f38bf9b67821',
-              'knownIssue': '#65: Settings FlowRow runtime crash; direct FreshRSS connection is available.',
+              'settingsFix': '#65 / PR #68 included; see runtime validation on that PR.',
           }
           (out / 'build-info.json').write_text(json.dumps(info, indent=2) + '\n')
           (out / 'SHA256SUMS').write_text(f'{digest}  {apk.name}\n')
