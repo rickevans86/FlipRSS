@@ -1,0 +1,64 @@
+name: Unsigned release candidate
+on:
+  pull_request:
+    paths:
+      - app/build.gradle.kts
+      - .github/workflows/release-candidate.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Test, lint and build release variant
+        run: ./gradlew testReleaseUnitTest lintRelease assembleRelease
+      - name: Verify bundled assets
+        run: python3 scripts/verify-apk-assets.py app/build/outputs/apk/release/app-release-unsigned.apk
+      - name: Prepare unsigned candidate and provenance
+        shell: python
+        run: |
+          import hashlib, json, os, pathlib, shutil, subprocess
+          out = pathlib.Path('release-candidate')
+          out.mkdir()
+          apk = out / 'FlipRSS-unsigned.apk'
+          shutil.copyfile('app/build/outputs/apk/release/app-release-unsigned.apk', apk)
+          digest = hashlib.file_digest(apk.open('rb'), 'sha256').hexdigest()
+          metadata = json.loads(pathlib.Path('app/build/outputs/apk/release/output-metadata.json').read_text())
+          element = metadata['elements'][0]
+          info = {
+              'sourceCommit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
+              'applicationId': metadata['applicationId'],
+              'versionName': element['versionName'], 'versionCode': element['versionCode'],
+              'sha256': digest, 'bytes': apk.stat().st_size,
+              'signed': False, 'publishable': False,
+              'requiredCertificateSha256': 'b1cd30bb2f4bc2aee4a5124a61178dd07bd6eceb29c4042e7b20f38bf9b67821',
+              'knownIssue': '#65: Settings FlowRow runtime crash; direct FreshRSS connection is available.',
+          }
+          (out / 'build-info.json').write_text(json.dumps(info, indent=2) + '\n')
+          (out / 'SHA256SUMS').write_text(f'{digest}  {apk.name}\n')
+          (out / 'README.txt').write_text('UNSIGNED BUILD CANDIDATE. Not installable or publishable as a release. Sign using the existing v0.15.0 owner key, then verify certificate, alignment and APK contents before publishing FlipRSS.apk. Signing changes the APK digest.\n')
+          print(json.dumps(info, indent=2))
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FlipRSS-unsigned-release-candidate
+          path: release-candidate/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-candidate-reports
+          path: |
+            app/build/reports/tests/
+            app/build/reports/lint-results-release.html

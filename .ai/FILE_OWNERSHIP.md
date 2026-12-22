@@ -1,3 +1,3 @@
 # FILE_OWNERSHIP
 
-No in-progress file claims. Codex #63 implementation complete in PR #64, branch `codex/63-api-token-login`, awaiting review. #65 is unassigned.
+Codex #66, `codex/66-release-candidate`: `app/build.gradle.kts`, `.github/workflows/release-candidate.yml`, final shared `.ai/` records. Preparing a release candidate; requires existing signing backup before publication. No overlap with completed #63/PR #64. #65 is unassigned.
