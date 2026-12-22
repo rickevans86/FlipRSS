@@ -11,8 +11,8 @@ android {
         applicationId = "com.fliprss.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 19
-        versionName = "0.15.0"
+        versionCode = 20
+        versionName = "0.16.0-rc.1"
         ndk { abiFilters += setOf("arm64-v8a", "armeabi-v7a", "x86_64") }
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

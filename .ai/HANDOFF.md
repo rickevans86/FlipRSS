@@ -1,14 +1,9 @@
 # HANDOFF
 
-Agent: Codex. Task #63, assigned by Rick in chat.
-
-Completed: masked FreshRSS GReader Auth-token sign-in alongside password login; username resolved via read-only user-info and matched to token identity before existing encrypted session persistence. Existing controller cancellation/account-switch safeguards reused. API-root `/api/` normalization preserves ingress/proxy prefix without duplication. README clarifies Auth vs ingress/write tokens; this client does not establish Home Assistant ingress sessions/cookies.
-
-Branch/PR: codex/63-api-token-login; https://github.com/rickevans86/FlipRSS/pull/64. App/tests fb974406d626320a9de7baf42e8481aa543f2a7e; following commit updates records only.
-Tests: hosted run https://github.com/rickevans86/FlipRSS/actions/runs/51053972831: testDebugUnitTest, lintDebug, assembleDebug and reader-dom PASS. Both AccountDialogTest emulator tests PASS: token mode needs no username; masking, method-switch/forget clearing and saved-instance restoration excluding the token. Functional/security JVM tests cover endpoint roots/prefixes/ports/escaping, GoogleLogin headers, malformed/rejected tokens, account identity, redirects, validated persistence/restoration, failed replacement and cancellation/sign-out. git diff --check PASS. No local SDK/full JDK; checks ran on existing hosted toolchain. No live owner server/token used.
-
-Outstanding: full reading-flow FAILS on pre-existing SettingsDialog.kt:27 FlowRow NoSuchMethodError, also present in pre-task main run 50391477645. Reported separately as #65 (unassigned/proposed); do not attribute it to the new token tests. The FreshRSS tab has a direct Connect FreshRSS button; the Settings route is affected by #65.
-Next action: Rick names independent reviewer/merges #64 and assigns #65. Codex authored; no independent review claimed. No merge or release performed. Main remains 9400d15.
-Shared records updated: Yes. Remote synchronization: Confirmed.
-
-Earlier work: Claude #61 article dates and #62 hosted runners are on main. Latest published v0.15.0/code19. Signing identity/backup requirements remain in PROJECT_STATE; never create another signing key merely because an ephemeral workspace lacks it.
+Agent: Codex. Rick's Settings crash request (#65) implemented/validated and integrated into pending release #66.
+Source/PR: independent fix PR68, app/test9f9b01d, docs9295487; release PR67 includes fix and token login PR64, app/workflowcdff00b537ed2cb139f32296276a50a85baef866. Both branches preserve history; no main merge.
+Tests:51100611493 JVM/lint/debug build/reader DOM PASS; both SettingsDialogTest cases and all8 ReadingFlowTest cases PASS. Full suite FAILS on2 discovery assertions, reported separately as #69; not claimed green. Release51101401099 PASS (release JVM/lint/assemble, all720 assets); integrated debug/reader DOM51101401196 PASS, emulator completed: Settings2/2, ReadingFlow8/8 and AccountDialog2/2 passed; only2 discovery assertions (#69) failed.
+Artifact: unsigned0.16.0-rc.1/code20,267537549 bytes, SHA2569b3e7e997848de8b3fc0e8490b59218b98f81ab434da9d3d9320ad4e423b9de0, artifact17563709197. Supersedes pre-fix30a5fff artifact. Not publishable/installable until signed with matching owner key.
+Fix: all3 Settings FlowRow calls replaced by stable wrapping Layout (spacing/RTL); no dependency upgrades. Saved-crash view/clear and large-font theme/layout tests pass. Physical phone not exercised; Codex authored, Rick names independent reviewer.
+Blockers/next: #66 needs original v0.15.0 private backup and trusted signing/workflow integration. Expected certificate b1cd30bb2f4bc2aee4a5124a61178dd07bd6eceb29c4042e7b20f38bf9b67821. Never regenerate a key or publish unsigned/debug artifact as FlipRSS.apk. Owner setup ZIP /workspace/shared/FlipRSS-GitHub-Signing-Setup.zip contains placeholders/instructions only; proposed ANDROID_* secret names are not consumed by current workflows. #69 unassigned. Rick merges #68/#64; latest published remains v0.15.0.
+Shared records updated: Yes. Remote synchronization: Confirmed; main9400d15, release branch pushed. No main merge or release.

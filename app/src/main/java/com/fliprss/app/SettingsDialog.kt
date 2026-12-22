@@ -17,21 +17,20 @@ import androidx.compose.ui.unit.sp
 import com.fliprss.app.data.*
 import kotlin.math.roundToInt
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable internal fun SettingsDialog(state: LibraryState, library: LibraryController,
     onAccount: () -> Unit, onClose: () -> Unit, onSettings: (AppSettings) -> Unit = library::updateSettings, onSpeech: () -> Unit = {}) {
     val settings = state.settings
     AlertDialog(onDismissRequest = onClose, title = { Text("Settings") }, text = {
         Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text("Appearance", style = MaterialTheme.typography.titleSmall)
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            SettingsOptionsLayout {
                 AppTheme.entries.forEach { theme ->
                     FilterChip(selected = settings.theme == theme, onClick = { onSettings(settings.copy(theme = theme)) },
                         label = { Text(when (theme) { AppTheme.SYSTEM -> "System"; AppTheme.LIGHT -> "Light"; AppTheme.DARK -> "Dark"; AppTheme.OLED -> "OLED" }) })
                 }
             }
             Text("Feed layout", style = MaterialTheme.typography.titleSmall)
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            SettingsOptionsLayout {
                 FeedLayout.entries.forEach { layout ->
                     FilterChip(selected = settings.feedLayout == layout, onClick = { onSettings(settings.copy(feedLayout = layout)) },
                         label = { Text(when (layout) { FeedLayout.TILE -> "Tiles"; FeedLayout.LIST -> "List" }) })
@@ -96,7 +95,7 @@ import kotlin.math.roundToInt
             } else {
                 Text("Crash log saved (${crashLog.length} characters). Records uncaught crashes with the app version, device and stack trace.",
                     style = MaterialTheme.typography.bodySmall)
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                SettingsOptionsLayout {
                     TextButton(onClick = { viewCrash = true }) { Text("View crash log") }
                     TextButton(onClick = { CrashLog.share(debugContext) }) { Text("Share") }
                     TextButton(onClick = { CrashLog.clear(debugContext); crashLog = "" }) { Text("Clear") }
