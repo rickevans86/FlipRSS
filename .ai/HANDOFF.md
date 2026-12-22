@@ -1,18 +1,14 @@
 # HANDOFF
 
-AI responsible: Claude. Issue #62, authorized by Rick in-session (direct-to-main). Claude authored this change and does not review it — Rick names the reviewer.
+Agent: Codex. Task #63, assigned by Rick in chat.
 
-Completed (unblock CI — GitHub-hosted runners):
-- The Android `build` job was pinned to runs-on [SelfHosted, Windows]; with that runner offline, pushes sat queued indefinitely (commit 25ca755 queued since ~21:09 Dec 17; earlier pushes too).
-- .github/workflows/android.yml: build → ubuntu-latest (PowerShell steps converted to bash: $GITHUB_OUTPUT echo, removed shell: powershell, .\gradlew.bat → ./gradlew). reading-flow (emulator connected tests) → ubuntu-latest with the standard Enable-KVM step; its if-guard (X64 + Linux/macOS) now passes so the emulator tests actually run (previously skipped on the Windows host). reader-dom already ubuntu-latest, unchanged.
-- No job now depends on the self-hosted runner. GeckoView (maven.mozilla.org) and the Android SDK resolve on GitHub-hosted runners.
+Completed: separate masked FreshRSS GReader Auth-token login (no separate username/password), read-only user-info validation and account identity matching before existing encrypted persistence. Shared controller generation/cancellation safeguards retained. Accept `/api/` bases without duplicate `/api/`, including full reverse-proxy/ingress prefixes. Password login remains available. Added endpoint/auth/security/controller JVM tests and token-form UI test; README explains Auth vs ingress/write tokens and ingress cookie limitation.
 
-Files changed: .github/workflows/android.yml.
+In progress: hosted testDebugUnitTest/lintDebug/assembleDebug, reader DOM and emulator validation. No local SDK/full JDK available; CI uses existing GitHub-hosted toolchain.
+Branch/PR: codex/63-api-token-login; PR pending creation. Source f29a67c.
+Tests: git diff --check passed; automated Android tests pending. Latest pre-task main CI build/reader-dom green; reading-flow failed (50391477645).
+Blockers: no live FreshRSS token/server exercised; do not request or log owner secrets. Native ingress session negotiation is outside this task. No signed release produced.
+Next action: inspect hosted checks, fix regressions, then Rick names reviewer/merges. Codex authored, no independent review claimed.
+Shared records updated: Yes. Remote synchronization: Confirmed (origin/main 9400d15).
 
-Release publishing: publish-previews.yml was already ubuntu-latest and still publishes a pre-built, pre-signed APK from .release/previews.json — unchanged. This change only fixes the stuck build/test CI; it does not build or sign a release.
-
-Follow-up fix: the first GitHub-hosted run failed at android-actions/setup-android@v3 (removed legacy 'tools' package); pinned packages: platform-tools on both setup-android steps (commit 4e5b651). Result: build job GREEN — testDebugUnitTest + lintDebug + assembleDebug all pass, so every accumulated Kotlin change (crash log, JSON Feed, published date, browser compaction, uBlock) compiles and unit-tests pass on CI for the first time; debug APK uploaded. reader-dom GREEN. reading-flow emulator tests now run on ubuntu-latest (were skipped on Windows).
-
-Status: pending code on main not yet released includes #61 (published date), #55 (crash log) and #56 (JSON Feed) are already in v0.15.0. Latest published release v0.15.0.
-
-Next action: confirm the new run on main goes green on GitHub-hosted runners; if the emulator job is flaky/slow, consider dropping reading-flow back to a manual/scheduled trigger. Reviewer: Rick to name (not Claude). Remote main sync: Confirmed. Shared records updated: Yes.
+Earlier work: Claude #61 article dates and #62 hosted runners already on main. Latest published v0.15.0/code19. Signing identity/backup requirements are recorded in PROJECT_STATE; never create another key merely because an ephemeral workspace lacks it.

@@ -1,6 +1,3 @@
 # FILE_OWNERSHIP
 
-Codex — #63 (in progress), branch `codex/63-api-token-login`:
-- `app/src/main/java/com/fliprss/app/AccountDialog.kt`
-- `app/src/main/java/com/fliprss/app/data/{FreshRssModels,GReaderApi,GReaderClient,LibraryController}.kt`
-- Associated JVM/instrumented auth tests; README.md; shared `.ai/` records (final step).
+No in-progress file claims. Codex #63 implementation complete on `codex/63-api-token-login`; PR and hosted validation pending.

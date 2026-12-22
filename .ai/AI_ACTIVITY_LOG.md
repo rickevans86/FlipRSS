@@ -476,3 +476,5 @@ AI: Codex, #57. Rick explicitly approved new key after reinstall/local-data-loss
   uBlock) compiles and unit tests pass on CI for the first time; debug APK artifact uploaded.
   reader-dom GREEN. reading-flow (emulator connected tests) now actually runs on ubuntu-latest
   (was skipped on the Windows host). CI is unblocked and building on GitHub-hosted runners.
+
+- 2026-12-22 — **Codex** — #63, Rick-assigned API-token login. Implemented masked mode selector, FreshRSS GoogleLogin Auth token parsing and read-only user-info identity validation before encrypted storage; reused controller cancellation/session guards. Fixed `/api/` endpoint normalization preserving ingress prefixes. Added JVM security/controller and Compose form coverage; documented Home Assistant session limitation. Source f29a67c, branch codex/63-api-token-login. git diff --check passed; hosted Android validation pending. No release or independent review claimed.
