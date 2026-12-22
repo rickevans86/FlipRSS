@@ -1,3 +1,3 @@
 # FILE_OWNERSHIP
 
-No active file claims. Codex #65 implementation complete on codex/65-settings-crash; hosted validation/PR pending. #63/PR64 awaits review; #66/PR67 blocked on signing.
+No active file claims. Codex #65/PR68 fix implemented/validated and integrated in release PR67. #63/PR64 awaits review; #66 signing blocked; #69 unassigned.

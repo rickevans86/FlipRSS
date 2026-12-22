@@ -2,8 +2,9 @@
 
 Updated 2026-12-22 by Codex from live GitHub Issues.
 
-- #63 — ai:codex, status:review; token login in PR64.
-- #65 — ai:codex, status:in-progress → review on PR creation. Rick assigned Settings crash; all experimental FlowRow calls replaced with stable wrapping layout. Regression emulator checks pending. Branch codex/65-settings-crash.
-- #66 — ai:codex, status:blocked; PR67 unsigned release candidate built, private signing backup unavailable. Must integrate #65 and rebuild before publishing.
+- #63 — Add FreshRSS API-token sign-in and support API-root URLs. ai:codex, status:review.
+- #65 — Fix existing Settings FlowRow runtime crash found by emulator CI. ai:codex, status:review.
+- #66 — Build and publish API-token update using the existing release signing key. ai:codex, status:blocked.
+- #69 — Resolve remaining discovery emulator assertions after Settings fix. Unassigned/proposed.
 
-No main merge; latest published release remains v0.15.0.
+#65/PR68 implementation and Settings runtime validation complete; both new regressions and all8 reading-flow cases passed. Full suite still has2 discovery assertions (#69). Fix integrated and release-validated in #66/PR67, which remains blocked on signing. No main merge/release.

@@ -1,10 +1,9 @@
 # HANDOFF
 
-Agent: Codex, Rick-assigned #65 Settings crash.
-Completed: replaced all three Settings FlowRow calls with SettingsOptionsLayout, a stable Compose Layout with wrapping, spacing and RTL placement. Avoids the missing experimental FlowRow runtime method without changing Compose dependencies. Added emulator tests for opening Settings with an existing crash log, viewing/clearing it, theme/layout selection and large text.
-In progress: hosted testDebugUnitTest/lintDebug/assembleDebug and emulator validation pending PR creation.
-Branch/PR: codex/65-settings-crash, based on main9400d15; PR pending.
-Tests: git diff --check passed; Android tests pending on hosted CI. Local toolchain unavailable. Prior emulator reports reproduced NoSuchMethodError at SettingsDialog.kt:27 before any fix.
-Blockers: none for implementing/testing #65. No independent review or main merge claimed; Rick names reviewer/merges.
-Related work: #63 token login PR64 awaits review. #66 unsigned release candidate PR67 passed release unit/lint/build/all720 assets but is unsigned and still contains this pre-fix Settings code; needs the fix integrated/rebuilt before publication. Original v0.15.0 signer unavailable; owner has a template signing-setup ZIP, not actual credentials; proposed ANDROID_* secret names are not yet consumed by workflows. Never publish unsigned/debug candidates or regenerate a key.
-Shared records updated: Yes. Remote synchronization: Confirmed.
+Agent: Codex. Rick assigned #65 after Settings crashes on phone.
+Completed: PR68 fixes missing FlowRow runtime method at all3 Settings call sites (theme/layout/crash log), using stable wrapping Layout with spacing/RTL placement and no dependency upgrades. App/test source9f9b01dd34f04885e3f46a107e8064dad52a0abb, branch codex/65-settings-crash, based on main9400d15.
+Tests: hosted51100611493 PASSED JVM tests, lintDebug, assembleDebug, reader-dom; both SettingsDialogTest cases PASS (saved-crash view/clear, large font theme/layout selection); all8 ReadingFlowTest cases PASS including Settings/account and theme persistence. Full emulator job FAILS on2 DiscoverySettingsTest assertions (Saved text selection; missing Add NASA), now unassigned #69. Do not claim full suite green. No physical phone validation or independent review.
+Release integration: sourcecdff00b on Codex PR67 includes this fix plus token login PR64. Hosted51101401099 PASSED release tests/lint/build/all720 assets. Unsigned candidate267537549 bytes, SHA256 9b3e7e997848de8b3fc0e8490b59218b98f81ab434da9d3d9320ad4e423b9de0, artifact17563709197; supersedes old pre-fix candidate30a5fff. Integrated debug build/reader DOM passed in51101401196; emulator result pending at record time.
+Blockers: #66 signing/publication needs original v0.15.0 private backup and trusted workflow signing integration. Current owner setup ZIP is a template, not actual keys/passwords. Do not regenerate a key or publish unsigned/debug APK as FlipRSS.apk. Latest release v0.15.0 unchanged; no main merge.
+Next action: Rick names independent reviewer/merges #68 and #64; assign #69; restore signer for #66. Codex authored and does not independently review.
+Shared records updated: Yes. Remote synchronization: Confirmed (origin/main9400d15).
